@@ -17,6 +17,7 @@ const reg = {
     e('p:tdd', 'build', 'titular'), e('p:spec', 'understand', 'titular', 'read-file'),
     e('p:old', 'build', 'suplente'), e('p:lint', 'build', 'tool', 'agent'), e('p:bad', 'build', 'excluded'),
     { id: 'p:v', area: 'core', step: 'verify', role: 'titular', invocation: 'skill' },
+    e('builtin:web-search', 'understand', 'suplente', 'tool'),
   ],
 };
 const START = '<!-- istari:routing:start -->', END = '<!-- istari:routing:end -->';
@@ -29,6 +30,7 @@ test('area table follows step order and shows how to call each skill', () => {
   assert.ok(t.includes('read: `istari-locate p:spec`'));
   assert.ok(t.includes('Agent `p:lint`'));
   assert.ok(!t.includes('p:bad'), 'excluded never appears');
+  assert.ok(t.includes('built-in tool'), 'built-in tools are not user commands');
 });
 
 test('areas table lists only areas with a command', () => {

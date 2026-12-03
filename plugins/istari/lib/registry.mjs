@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ROLES = ['titular', 'suplente', 'tool', 'voice', 'excluded'];
-const INVOCATIONS = ['skill', 'read-file', 'agent', 'command', 'hook', 'mcp'];
+const INVOCATIONS = ['skill', 'read-file', 'agent', 'command', 'hook', 'mcp', 'tool'];
 const RISKS = ['ok', 'medium', 'critical'];
 const SOURCE = /^(plugin:[\w.-]+@[\w.-]+|extra:\S+|builtin)$/;
 

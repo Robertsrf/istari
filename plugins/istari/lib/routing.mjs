@@ -12,6 +12,7 @@ const HOW = {
   command: (id) => `user runs \`${id}\``,
   hook: () => 'automatic (hook)',
   mcp: () => 'MCP tools',
+  tool: () => 'built-in tool',
 };
 
 const code = (s) => `\`${s.id}\``;
