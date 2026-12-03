@@ -53,6 +53,7 @@ export function syncBlocks(pluginRoot, reg, { write }) {
     .map((a) => [a, renderAreaTable(reg, a)]);
   const director = `${renderAreasTable(reg)}\n\nDirector-level voices and checks:\n\n${reg.areas.core ? renderAreaTable(reg, 'core') : ''}`;
   targets.push(['istari', director]);
+  if (reg.areas.core) for (const s of ['council', 'review']) targets.push([s, renderAreaTable(reg, 'core')]);
   const changed = [];
   for (const [skill, body] of targets) {
     const file = join(pluginRoot, 'skills', skill, 'SKILL.md');

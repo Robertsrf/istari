@@ -101,3 +101,9 @@ test('the CLI: locate exits 1 for an unknown id, doctor always exits 0', () => {
   assert.throws(() => execFileSync(process.execPath, [cli, 'locate', 'nope'], { env, stdio: 'pipe' }), (e) => e.status === 1);
   assert.doesNotThrow(() => execFileSync(process.execPath, [cli, 'doctor'], { env, stdio: 'pipe' }));
 });
+
+test('doctor lists a missing skill once even if it serves two steps', () => {
+  const home = mkdtempSync(join(tmpdir(), 'istari-empty2-'));
+  const two = [{ id: 'p:a', source: 'plugin:p@m', invocation: 'skill', step: 'x' }, { id: 'p:a', source: 'plugin:p@m', invocation: 'skill', step: 'y' }];
+  assert.deepEqual(doctor({ home, registry: reg(two) }).missing, ['p:a']);
+});

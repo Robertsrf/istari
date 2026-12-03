@@ -74,7 +74,8 @@ export function doctor({ home, registry }) {
     if (['hook', 'agent', 'mcp'].includes(s.invocation)) return pluginNames.has(pluginOf(s.source));
     return idx.has(s.id);
   };
-  const missing = registry.skills.filter((s) => s.source !== 'builtin' && !present(s)).map((s) => s.id);
+  const unique = (xs) => [...new Set(xs)];
+  const missing = unique(registry.skills.filter((s) => s.source !== 'builtin' && !present(s)).map((s) => s.id));
   const duplicates = [];
   for (const s of idx.values()) {
     if (s.source !== 'loose') continue;
@@ -82,7 +83,7 @@ export function doctor({ home, registry }) {
     if (copies.length) duplicates.push({ name: s.name, ids: [s.id, ...copies] });
   }
   const competitors = plugins.filter((k) => (registry.competitors || []).includes(k.split('@')[0]));
-  const critical = registry.skills.filter((s) => s.risk === 'critical' && present(s)).map((s) => s.id);
+  const critical = unique(registry.skills.filter((s) => s.risk === 'critical' && present(s)).map((s) => s.id));
   return { missing, duplicates, competitors, critical };
 }
 

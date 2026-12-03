@@ -20,8 +20,11 @@ const deps = { dependencies: ['p@m'] };
 test('a valid registry has no errors', () => {
   assert.deepEqual(validateRegistry(regWith([tit('p:a')]), deps), []);
 });
-test('duplicate ids are reported', () => {
-  assert.ok(validateRegistry(regWith([entry('p:a'), entry('p:a')]), deps).includes('duplicate id: p:a'));
+test('the same skill twice in one step is reported', () => {
+  assert.ok(validateRegistry(regWith([entry('p:a'), entry('p:a')]), deps).includes('duplicate entry: p:a in engineering/build'));
+});
+test('the same skill may serve two steps', () => {
+  assert.deepEqual(validateRegistry(regWith([entry('p:a', { role: 'suplente' }), entry('p:a', { step: 'debug', role: 'suplente' })]), deps), []);
 });
 test('unknown area or a step outside the area is reported', () => {
   const errs = validateRegistry(regWith([entry('p:a', { area: 'nope' }), entry('p:b', { step: 'verify' })]), deps);

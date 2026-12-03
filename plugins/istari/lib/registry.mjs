@@ -23,8 +23,9 @@ export function validateRegistry(reg, pluginJson) {
   const used = new Set();
 
   for (const s of reg.skills) {
-    if (seen.has(s.id)) errors.push(`duplicate id: ${s.id}`);
-    seen.add(s.id);
+    const key = `${s.id}|${s.area}|${s.step}`;
+    if (seen.has(key)) errors.push(`duplicate entry: ${s.id} in ${s.area}/${s.step}`);
+    seen.add(key);
     const area = reg.areas[s.area];
     if (!area) errors.push(`${s.id}: unknown area ${s.area}`);
     else if (!area.steps.includes(s.step)) errors.push(`${s.id}: step ${s.step} is not in ${s.area}`);

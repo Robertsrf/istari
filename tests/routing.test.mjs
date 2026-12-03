@@ -66,3 +66,13 @@ test('the routing blocks committed in the repo are up to date', () => {
   const root = fileURLToPath(new URL('../plugins/istari', import.meta.url));
   assert.deepEqual(syncBlocks(root, loadRegistry(), { write: false }).changed, []);
 });
+
+test('syncBlocks writes the core table into council and review', () => {
+  const root = mkdtempSync(join(tmpdir(), 'istari-'));
+  for (const s of ['council', 'review']) {
+    mkdirSync(join(root, 'skills', s), { recursive: true });
+    writeFileSync(join(root, 'skills', s, 'SKILL.md'), `${START}\n${END}\n`);
+  }
+  assert.equal(syncBlocks(root, reg, { write: true }).changed.length, 2);
+  assert.ok(readFileSync(join(root, 'skills', 'review', 'SKILL.md'), 'utf8').includes('p:v'));
+});
