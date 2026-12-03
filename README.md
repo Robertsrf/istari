@@ -12,7 +12,7 @@ A director plugin for Claude Code. You probably have dozens of skills from diffe
    ```
    /plugin marketplace add Robertsrf/istari
    ```
-2. Install Istari. Its dependencies (Superpowers, ponytail, EGM, Matt Pocock's skills, wshobson's agents, Trail of Bits) install with it:
+2. Install Istari. Its dependencies (Superpowers, ponytail, EGM, unslop, Matt Pocock's, Emil Kowalski's and Corey Haines's skills, UI UX Pro Max, impeccable, frontend-design, Anthropic's document skills, wshobson's agents, Trail of Bits) install with it:
    ```
    /plugin install istari@emory-studios
    ```
@@ -34,10 +34,16 @@ Just ask for what you need. For any non-trivial task, Istari's director loads fi
 |---|---|
 | `/istari:engineering` | Build or change code: understand, spec, design, build test-first, debug, review, finish |
 | `/istari:security` | Secrets, server-side validation, auth, forms and abuse, headers, dependencies, final review |
+| `/istari:design` | Pages and apps with one visual direction (`DESIGN.md`), motion with purpose, quality checks, browser review |
+| `/istari:content` | Product context, research, strategy, copy, editing, social, SMS/WhatsApp, offers, marketing council |
+| `/istari:video` | Video approach, programmatic video, animated explainers, editing |
+| `/istari:docs` | Word, PDF, slides, spreadsheets, docs for agents, living docs, documentation sites |
+| `/istari:council` | Short voices on a weighty decision, with a dissenter |
+| `/istari:review` | Cold review of a diff, branch or document, with a verdict |
 | `istari-doctor` (shell) | Missing skills, duplicates, competing directors, critical-risk skills |
 | `istari-locate <id>` (shell) | Path of a skill's SKILL.md |
 
-Coming next: design, content, video and documents areas, the council, cold review, the project code map (`/istari:map`), project setup and maintenance.
+Coming next: the project code map (`/istari:map`), project setup (`/istari:setup`), maintenance (`/istari:maintain`) and the optional-extras installer.
 
 ## Update
 

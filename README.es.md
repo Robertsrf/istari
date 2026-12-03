@@ -12,7 +12,7 @@ Un plugin director para Claude Code. Seguramente tienes decenas de skills de dis
    ```
    /plugin marketplace add Robertsrf/istari
    ```
-2. Instala Istari. Sus dependencias (Superpowers, ponytail, EGM, las skills de Matt Pocock, los agentes de wshobson y Trail of Bits) se instalan con él:
+2. Instala Istari. Sus dependencias (Superpowers, ponytail, EGM, unslop, las skills de Matt Pocock, Emil Kowalski y Corey Haines, UI UX Pro Max, impeccable, frontend-design, las skills de documentos de Anthropic, los agentes de wshobson y Trail of Bits) se instalan con él:
    ```
    /plugin install istari@emory-studios
    ```
@@ -34,10 +34,16 @@ Pide lo que necesites. En cualquier tarea que no sea trivial, primero se carga e
 |---|---|
 | `/istari:engineering` | Construir o cambiar código: entender, spec, diseño, construir con pruebas primero, depurar, revisar, cerrar |
 | `/istari:security` | Secretos, validación en el servidor, autenticación, formularios y abuso, cabeceras, dependencias, revisión final |
+| `/istari:design` | Páginas y apps con una sola dirección visual (`DESIGN.md`), movimiento con criterio, controles de calidad, revisión en el navegador |
+| `/istari:content` | Contexto del producto, investigación, estrategia, textos, edición, redes, SMS/WhatsApp, ofertas, consejo de marketing |
+| `/istari:video` | Enfoque del video, video con código, explicadores animados, edición |
+| `/istari:docs` | Word, PDF, presentaciones, hojas de cálculo, documentos para agentes, documentación viva, sitios de documentación |
+| `/istari:council` | Opiniones cortas sobre una decisión que pesa, con un disidente |
+| `/istari:review` | Revisión en frío de un diff, una rama o un documento, con veredicto |
 | `istari-doctor` (terminal) | Skills que faltan, duplicados, directores que compiten, skills de riesgo crítico |
 | `istari-locate <id>` (terminal) | Ruta del SKILL.md de una skill |
 
-Próximamente: áreas de diseño, contenido, video y documentos, el consejo, la revisión en frío, el mapa del código del proyecto (`/istari:map`), la preparación de proyectos y el mantenimiento.
+Próximamente: el mapa del código del proyecto (`/istari:map`), la preparación de proyectos (`/istari:setup`), el mantenimiento (`/istari:maintain`) y el instalador de extras opcionales.
 
 ## Actualizar
 

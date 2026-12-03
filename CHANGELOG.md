@@ -6,7 +6,9 @@ All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog
 
 ### Added
 - The `istari` director: sizes each task (S, M, L), routes it to an area and to one titular skill per step, verifies and reports the skills it used.
-- Areas: `/istari:engineering` (adapted from nova-cz's ingenieria-pro) and `/istari:security` (adapted from nova-cz's seguridad-web), each usable on its own.
+- Areas: `/istari:engineering` (adapted from nova-cz's ingenieria-pro), `/istari:security` (adapted from nova-cz's seguridad-web), `/istari:design` (adapted from nova-cz's disenio-web-pro), `/istari:content`, `/istari:video` and `/istari:docs`, each usable on its own.
+- `/istari:council` (voices with a dissenter) and `/istari:review` (cold review with a verdict).
+- A skill may serve several steps in the registry (for example impeccable as a build backup and as a craft critic).
 - Agents with a fixed model: `istari-scout` (haiku), `istari-writer` (sonnet), `istari-planner` and `istari-reviewer` (opus).
 - SessionStart hook: precedence between plugins, the never-cut list and a stale-map notice.
 - `istari-locate` (finds a skill's SKILL.md) and `istari-doctor` (missing skills, duplicates, competing directors, critical-risk skills).
@@ -16,7 +18,12 @@ All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog
 ### Skills
 - core: `ponytail:ponytail-review` (simplicity review), `egm:egm-synthesizer` (cold review), `superpowers:verification-before-completion` (verify).
 - engineering: `superpowers:brainstorming`, `superpowers:writing-plans`, `mattpocock-skills:to-spec`, `mattpocock-skills:codebase-design`, `context7`, `mattpocock-skills:tdd`, `superpowers:systematic-debugging`, `mattpocock-skills:code-review`, `superpowers:finishing-a-development-branch`, `superpowers:subagent-driven-development` as titulars.
+- core: `unslop:audit` (craft review, backup `impeccable:impeccable`).
+- design: `ui-ux-pro-max:ui-ux-pro-max`, `frontend-design:frontend-design`, `emil:animate`, `emil:remove-animations`, `web-design-guidelines` (extra), `unslop:audit`, `agent-browser:agent-browser` (extra) as titulars.
+- content: Corey Haines's `marketing-skills` for context, research, strategy, copy, editing, social, SMS, offers and council.
+- video: `marketing-skills:video`, `remotion-video-creation`, `manim-video`, `video-editing` (extras).
+- docs: `document-skills` (docx, pdf, pptx, xlsx), `mattpocock-skills:writing-for-agents`, `living-docs-governance` and `perfect-docs` (extras).
 - security: `supply-chain-risk-auditor`, `static-analysis:semgrep`, `backend-api-security` security coder, `security-review` as titulars; `security-guidance` hooks.
 
 ### Dependencies
-- superpowers, security-guidance (claude-plugins-official); ponytail; egm; mattpocock-skills (mattpocock); backend-development, database-design, python-development, javascript-typescript, backend-api-security (claude-code-workflows); static-analysis, supply-chain-risk-auditor (trailofbits).
+- superpowers, security-guidance (claude-plugins-official); ponytail; egm; mattpocock-skills (mattpocock); backend-development, database-design, python-development, javascript-typescript, backend-api-security (claude-code-workflows); static-analysis, supply-chain-risk-auditor (trailofbits); frontend-design (claude-plugins-official); ui-ux-pro-max; emil (emilkowalski); impeccable; unslop; marketing-skills (marketingskills); document-skills (anthropic-agent-skills).
