@@ -1,7 +1,6 @@
 // SessionStart hook: tells Claude that Istari directs, how precedence works, and whether the project map is stale.
-import { readFileSync, realpathSync } from 'node:fs';
-import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
+import { mapStatus } from '../lib/map.mjs';
 import { fileURLToPath } from 'node:url';
 
 export const BASE_CONTEXT = [
@@ -15,17 +14,12 @@ export const BASE_CONTEXT = [
 ].join('\n');
 
 function mapLine(cwd) {
-  try {
-    const { commit } = JSON.parse(readFileSync(join(cwd, '.istari', 'map', 'meta.json'), 'utf8'));
-    if (!commit) return null;
-    const n = Number(execFileSync('git', ['rev-list', '--count', `${commit}..HEAD`], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
-    if (!Number.isInteger(n)) return null;
-    return n > 0
-      ? `- Project map: .istari/map/INDEX.md is ${n} commits behind; suggest /istari:map update.`
-      : '- Project map: read .istari/map/INDEX.md before searching the code.';
-  } catch {
-    return null;
-  }
+  const { exists, behind } = mapStatus(cwd);
+  if (!exists) return null;
+  if (behind === null) return '- Project map: read .istari/map/INDEX.md before searching the code (age unknown).';
+  return behind > 0
+    ? `- Project map: .istari/map/INDEX.md is ${behind} commits behind; suggest /istari:map update.`
+    : '- Project map: read .istari/map/INDEX.md before searching the code.';
 }
 
 export function buildContext({ cwd }) {

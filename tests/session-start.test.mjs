@@ -32,8 +32,9 @@ test('a map one commit behind adds the staleness line', () => {
   assert.ok(buildContext({ cwd: repoWithMap() }).endsWith('is 1 commits behind; suggest /istari:map update.'));
 });
 
-test('a broken meta.json adds no line and does not throw', () => {
-  assert.equal(buildContext({ cwd: repoWithMap('{') }), BASE_CONTEXT);
+test('a broken meta.json gives the age-unknown line and does not throw', () => {
+  assert.equal(buildContext({ cwd: repoWithMap('{') }), `${BASE_CONTEXT}
+- Project map: read .istari/map/INDEX.md before searching the code (age unknown).`);
 });
 
 test('the hook prints SessionStart JSON', () => {
@@ -54,5 +55,6 @@ test('the hook still prints its JSON when run through a junction or symlink', ()
 });
 
 test('a meta.json commit that looks like a git option is ignored', () => {
-  assert.equal(buildContext({ cwd: repoWithMap(JSON.stringify({ commit: '--output=pwned' })) }), BASE_CONTEXT);
+  assert.equal(buildContext({ cwd: repoWithMap(JSON.stringify({ commit: '--output=pwned' })) }), `${BASE_CONTEXT}
+- Project map: read .istari/map/INDEX.md before searching the code (age unknown).`);
 });

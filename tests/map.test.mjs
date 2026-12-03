@@ -1,0 +1,66 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { extractSymbols, listSourceFiles, buildSymbolIndex, renderSymbols, mapStatus } from '../plugins/istari/lib/map.mjs';
+
+const tmp = () => mkdtempSync(join(tmpdir(), 'istari-map-'));
+const put = (root, rel, text) => { mkdirSync(join(root, rel, '..'), { recursive: true }); writeFileSync(join(root, rel), text); };
+
+test('extractSymbols: JavaScript/TypeScript exports and functions with line numbers', () => {
+  const src = "import x from 'y';\nexport function total(a) {}\nexport const RATE = 3;\nfunction helper() {}\nexport default class Cart {}\n";
+  assert.deepEqual(extractSymbols(src, 'js'), [
+    { line: 2, kind: 'function', name: 'total' },
+    { line: 3, kind: 'const', name: 'RATE' },
+    { line: 4, kind: 'function', name: 'helper' },
+    { line: 5, kind: 'class', name: 'Cart' },
+  ]);
+});
+
+test('extractSymbols: Python top level only', () => {
+  const src = 'import os\ndef margin(f):\n    def inner():\n        pass\nclass Report:\n    pass\nasync def load():\n    pass\n';
+  assert.deepEqual(extractSymbols(src, 'py').map((s) => `${s.line}:${s.kind}:${s.name}`), ['2:function:margin', '5:class:Report', '7:function:load']);
+});
+
+test('extractSymbols: Kotlin top level', () => {
+  const src = 'package a\nclass Invoice(val n: Int)\nfun total(): Int = 1\nobject Rates {\n    fun inner() {}\n}\n';
+  assert.deepEqual(extractSymbols(src, 'kt').map((s) => `${s.line}:${s.name}`), ['2:Invoice', '3:total', '4:Rates']);
+});
+
+test('listSourceFiles without git skips vendored, minified, huge and test files', () => {
+  const root = tmp();
+  put(root, 'node_modules/x.js', 'export const a = 1;');
+  put(root, 'src/a.min.js', 'export const a = 1;');
+  put(root, 'src/big.js', `export const a = 1;\n${'x'.repeat(1_200_000)}`);
+  put(root, 'tests/a.test.js', 'export const a = 1;');
+  put(root, 'src/ok.ts', '\n\nexport function foo() {}\n');
+  assert.deepEqual(listSourceFiles(root), ['src/ok.ts']);
+});
+
+test('renderSymbols lists name, kind and path:line', () => {
+  const root = tmp();
+  put(root, 'src/ok.ts', '\n\nexport function foo() {}\n');
+  assert.ok(renderSymbols(buildSymbolIndex(root)).includes('- `foo` (function) · src/ok.ts:3'));
+});
+
+test('mapStatus: an old meta.json without commit is unknown', () => {
+  const root = tmp();
+  put(root, '.istari/map/meta.json', '{}');
+  assert.deepEqual(mapStatus(root), { exists: true, behind: null });
+  assert.deepEqual(mapStatus(tmp()), { exists: false, behind: null });
+});
+
+test('istari-map check exits 1 and lists paths the map cites that no longer exist', () => {
+  const root = tmp();
+  put(root, 'src/here.ts', 'export const a = 1;');
+  put(root, '.istari/map/INDEX.md', 'Totals: `src/here.ts`, removed: src/gone.ts:4\n');
+  const cli = fileURLToPath(new URL('../plugins/istari/lib/cli.mjs', import.meta.url));
+  let out = '', status = 0;
+  try { execFileSync(process.execPath, [cli, 'map', 'check', root], { encoding: 'utf8', stdio: 'pipe' }); }
+  catch (e) { status = e.status; out = e.stdout; }
+  assert.equal(status, 1);
+  assert.ok(out.includes('src/gone.ts') && !out.includes('src/here.ts'));
+});
