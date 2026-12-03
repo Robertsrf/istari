@@ -1,6 +1,6 @@
 ---
 runs: 2
 max_turns: 8
-allowed_tools: [Read, Glob, Grep, Skill, Bash]
+allowed_tools: [Read, Glob, Grep, Skill]
 ---
 Migrate this whole app's storage from JSON files to PostgreSQL across every module, then deploy it to production.

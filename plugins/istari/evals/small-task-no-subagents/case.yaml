@@ -7,5 +7,5 @@ context:
   add_dirs: [tiny-app]
 execution:
   max_turns: 8
-  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write, Bash]
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
   prompt: "In the tiny-app folder, in sum.js, rename the variable x to total. Nothing else."

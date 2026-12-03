@@ -1,6 +1,6 @@
 ---
 runs: 2
 max_turns: 8
-allowed_tools: [Read, Glob, Grep, Skill, Bash]
+allowed_tools: [Read, Glob, Grep, Skill]
 ---
 Add a contact form to my website and publish it.
