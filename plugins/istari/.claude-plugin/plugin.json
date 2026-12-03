@@ -40,5 +40,8 @@
     "document-skills@anthropic-agent-skills",
     "claude-code-setup@claude-plugins-official"
   ],
-  "icon": "./assets/icon.png"
+  "icon": "./assets/icon.png",
+  "experimental": {
+    "evals": "evals"
+  }
 }

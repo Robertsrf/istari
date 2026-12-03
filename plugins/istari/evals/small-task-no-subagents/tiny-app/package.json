@@ -1,0 +1,1 @@
+{ "name": "tiny-app", "type": "module", "scripts": { "test": "node --test" } }
