@@ -91,7 +91,7 @@ test('disable-model-invocation is read from the frontmatter', () => {
 });
 
 test('formatDoctor says OK when nothing is wrong', () => {
-  assert.match(formatDoctor({ missing: [], duplicates: [], competitors: [], critical: [] }), /OK/);
+  assert.match(formatDoctor({ missing: [], duplicates: [], competitors: [], critical: [], blocked: [], candidates: [] }), /OK/);
 });
 
 test('the CLI: locate exits 1 for an unknown id, doctor always exits 0', () => {
@@ -106,4 +106,41 @@ test('doctor lists a missing skill once even if it serves two steps', () => {
   const home = mkdtempSync(join(tmpdir(), 'istari-empty2-'));
   const two = [{ id: 'p:a', source: 'plugin:p@m', invocation: 'skill', step: 'x' }, { id: 'p:a', source: 'plugin:p@m', invocation: 'skill', step: 'y' }];
   assert.deepEqual(doctor({ home, registry: reg(two) }).missing, ['p:a']);
+});
+
+test('a registry skill that is now disable-model-invocation is reported as blocked', () => {
+  const home = makeHome({ plugins: { 'p@m': { skills: ['a'], extra: 'disable-model-invocation: true\n' } } });
+  const r = doctor({ home, registry: reg([{ id: 'p:a', source: 'plugin:p@m', invocation: 'skill' }]) });
+  assert.deepEqual(r.blocked, ['p:a']);
+});
+
+test('skills of dependency plugins missing from the registry are candidates; other plugins are not', () => {
+  const home = makeHome({ plugins: { 'p@m': { skills: ['a', 'b'] }, 'other@x': { skills: ['c'] } } });
+  const r = doctor({ home, registry: reg([{ id: 'p:a', source: 'plugin:p@m', invocation: 'skill' }]), pluginJson: { dependencies: ['p@m'] } });
+  assert.deepEqual(r.candidates, ['p:b']);
+});
+
+test('a plugin disabled in settings.json does not count as installed', () => {
+  const home = makeHome({ plugins: { 'egm@egm': {} } });
+  writeFileSync(join(home, '.claude', 'settings.json'), JSON.stringify({ enabledPlugins: { 'egm@egm': false } }));
+  const r = doctor({ home, registry: reg([{ id: 'egm:egm-synthesizer', source: 'plugin:egm@egm', invocation: 'agent' }]) });
+  assert.deepEqual(r.missing, ['egm:egm-synthesizer']);
+});
+
+test('a manifest whose skills field is a string is read as one path', () => {
+  const home = mkdtempSync(join(tmpdir(), 'istari-str-'));
+  const root = join(home, 'plug');
+  mkdirSync(join(root, '.claude-plugin'), { recursive: true });
+  writeFileSync(join(root, '.claude-plugin', 'plugin.json'), JSON.stringify({ name: 'plug', skills: './custom' }));
+  skill(join(root, 'custom', 'one'), 'one');
+  mkdirSync(join(home, '.claude', 'plugins'), { recursive: true });
+  writeFileSync(join(home, '.claude', 'plugins', 'installed_plugins.json'), JSON.stringify({ plugins: { 'plug@m': [{ installPath: root }] } }));
+  assert.ok(indexSkills({ home }).has('plug:one'));
+});
+
+test('a prefixed read-file id falls back to the loose copy with the same name', () => {
+  const home = makeHome({ loose: ['to-spec'] });
+  assert.ok(locate('mattpocock-skills:to-spec', { home }).endsWith(join('to-spec', 'SKILL.md')));
+  const r = doctor({ home, registry: reg([{ id: 'mattpocock-skills:to-spec', source: 'plugin:mattpocock-skills@mattpocock', invocation: 'read-file' }]) });
+  assert.deepEqual(r.missing, []);
 });

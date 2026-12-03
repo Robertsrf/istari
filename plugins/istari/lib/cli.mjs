@@ -43,7 +43,7 @@ if (cmd === 'locate') {
   if (p) console.log(p);
   else { console.error(`not found: ${args[0] ?? ''}`); process.exit(1); }
 } else if (cmd === 'doctor') {
-  try { console.log(formatDoctor(doctor({ home, registry: loadRegistry() }))); }
+  try { console.log(formatDoctor(doctor({ home, registry: loadRegistry(), pluginJson: pluginJson() }))); }
   catch (e) { console.log(`Istari doctor could not finish: ${e.message}`); }
 } else if (cmd === 'map') {
   map(args[0], args[1]);
