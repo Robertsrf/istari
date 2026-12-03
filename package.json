@@ -1,0 +1,11 @@
+{
+  "name": "istari-dev",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/",
+    "routing:check": "node scripts/render-routing.mjs --check",
+    "routing:write": "node scripts/render-routing.mjs --write"
+  }
+}

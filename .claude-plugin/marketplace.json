@@ -1,0 +1,13 @@
+{
+  "name": "emory-studios",
+  "description": "Emory Studios plugins for Claude Code.",
+  "owner": { "name": "Emory Studios", "url": "https://github.com/Robertsrf" },
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official", "ponytail", "egm", "mattpocock", "claude-code-workflows", "trailofbits"],
+  "plugins": [
+    {
+      "name": "istari",
+      "source": "./plugins/istari",
+      "description": "A director for Claude Code: sizes each task, routes it to the right area and to one titular skill per step, and reports which skills it used."
+    }
+  ]
+}
