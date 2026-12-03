@@ -64,3 +64,17 @@ test('the nova-cz credit names every skill adapted from it', () => {
     if (m) assert.ok(novaRow.includes(m[1]), `CREDITS nova-cz row is missing ${m[1]}`);
   }
 });
+
+test('both READMEs tell users to add every dependency marketplace before installing', () => {
+  const mk = JSON.parse(read('.claude-plugin/marketplace.json'));
+  const official = new Set(['claude-plugins-official']);
+  const repos = { ponytail: 'DietrichGebert/ponytail', egm: 'google/elephant-goldfish-model', mattpocock: 'mattpocock/skills', 'claude-code-workflows': 'wshobson/agents', trailofbits: 'trailofbits/skills', 'ui-ux-pro-max-skill': 'nextlevelbuilder/ui-ux-pro-max-skill', emilkowalski: 'emilkowalski/skills', impeccable: 'pbakaus/impeccable', unslop: '0design/unslop-skill', marketingskills: 'coreyhaines31/marketingskills', 'anthropic-agent-skills': 'anthropics/skills' };
+  for (const f of ['README.md', 'README.es.md']) {
+    const text = read(f);
+    for (const m of mk.allowCrossMarketplaceDependenciesOn) {
+      if (official.has(m)) continue;
+      assert.ok(repos[m], `no repo known for marketplace ${m}`);
+      assert.ok(text.includes(`/plugin marketplace add ${repos[m]}`), `${f} misses ${repos[m]}`);
+    }
+  }
+});

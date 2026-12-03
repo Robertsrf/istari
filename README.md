@@ -8,7 +8,21 @@ A director plugin for Claude Code. You probably have dozens of skills from diffe
 
 ## Install
 
-1. Add the marketplace:
+0. Add the marketplaces Istari depends on. Claude Code installs a plugin's dependencies only from marketplaces you have already added, and Istari does not load until all of them are present. Paste these lines (skip any you already have):
+   ```
+   /plugin marketplace add DietrichGebert/ponytail
+   /plugin marketplace add google/elephant-goldfish-model
+   /plugin marketplace add mattpocock/skills
+   /plugin marketplace add wshobson/agents
+   /plugin marketplace add trailofbits/skills
+   /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+   /plugin marketplace add emilkowalski/skills
+   /plugin marketplace add pbakaus/impeccable
+   /plugin marketplace add 0design/unslop-skill
+   /plugin marketplace add coreyhaines31/marketingskills
+   /plugin marketplace add anthropics/skills
+   ```
+1. Add the Istari marketplace:
    ```
    /plugin marketplace add Robertsrf/istari
    ```
@@ -71,6 +85,7 @@ claude plugin prune
 
 | Problem | What to do |
 |---|---|
+| "istari will not load without them" after installing | A dependency's marketplace was missing. Add it (step 0) and run `/reload-plugins`: missing dependencies install automatically. |
 | A dependency did not install | Run `istari-doctor`; install the missing plugin by hand with `/plugin install <name>@<marketplace>`, then `/reload-plugins`. |
 | Duplicate skills (a loose copy and a plugin copy) | `istari-doctor` lists them. Remove the loose copy from `~/.claude/skills/` if you no longer need it. |
 | Another director plugin is installed (for example nova-cz) | It competes with Istari. Istari tells Claude to ignore it; uninstall it with `claude plugin uninstall <name>`. |
