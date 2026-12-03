@@ -42,3 +42,17 @@ test('the hook prints SessionStart JSON', () => {
   assert.equal(out.hookSpecificOutput.hookEventName, 'SessionStart');
   assert.equal(out.hookSpecificOutput.additionalContext, BASE_CONTEXT);
 });
+
+import { symlinkSync, cpSync } from 'node:fs';
+
+test('the hook still prints its JSON when run through a junction or symlink', () => {
+  const hooks = fileURLToPath(new URL('../plugins/istari/hooks', import.meta.url));
+  const link = join(tmp(), 'linked-hooks');
+  symlinkSync(hooks, link, 'junction');
+  const out = execFileSync(process.execPath, [join(link, 'session-start.mjs')], { cwd: tmp(), encoding: 'utf8' });
+  assert.equal(JSON.parse(out).hookSpecificOutput.hookEventName, 'SessionStart');
+});
+
+test('a meta.json commit that looks like a git option is ignored', () => {
+  assert.equal(buildContext({ cwd: repoWithMap(JSON.stringify({ commit: '--output=pwned' })) }), BASE_CONTEXT);
+});

@@ -69,7 +69,7 @@ claude plugin prune
 
 ## Cómo decide
 
-- `NORMS.md`: jerarquía, permisos, lo que nunca se recorta, modelos y licencias.
+- [`plugins/istari/NORMS.md`](plugins/istari/NORMS.md): jerarquía, permisos, lo que nunca se recorta, modelos y licencias.
 - `plugins/istari/registry/skills.json`: qué skill es titular, suplente o herramienta en cada paso. La tabla de cada área se genera desde ahí.
 
 ## Créditos

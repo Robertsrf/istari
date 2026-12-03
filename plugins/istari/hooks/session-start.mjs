@@ -1,6 +1,6 @@
 // SessionStart hook: tells Claude that Istari directs, how precedence works, and whether the project map is stale.
-import { readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -33,7 +33,10 @@ export function buildContext({ cwd }) {
   return line ? `${BASE_CONTEXT}\n${line}` : BASE_CONTEXT;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Compare real paths: Node resolves the main module through symlinks and junctions, argv[1] does not.
+const isMain = () => { try { return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };
+
+if (process.argv[1] && isMain()) {
   try {
     const additionalContext = buildContext({ cwd: process.cwd() });
     process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext } }));

@@ -23,3 +23,17 @@ for (const dir of skills) {
     assert.ok(text.includes("Reply in the user's language"));
   });
 }
+
+import { loadRegistry } from '../plugins/istari/lib/registry.mjs';
+
+test('every plugin:skill id cited in skill prose exists in the registry', () => {
+  const ids = new Set(loadRegistry().skills.map((s) => s.id));
+  const prefixes = new Set([...ids].filter((i) => i.includes(':')).map((i) => i.split(':')[0]));
+  const bad = [];
+  for (const dir of skills) {
+    const text = readFileSync(join(root, dir, 'SKILL.md'), 'utf8')
+      .replace(/<!-- istari:routing:start -->[\s\S]*?<!-- istari:routing:end -->/, '');
+    for (const [, id] of text.matchAll(/`([a-z0-9-]+:[a-z0-9-]+)`/g)) if (prefixes.has(id.split(':')[0]) && !ids.has(id)) bad.push(`${dir}: ${id}`);
+  }
+  assert.deepEqual(bad, []);
+});

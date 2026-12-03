@@ -69,7 +69,7 @@ claude plugin prune
 
 ## How it decides
 
-- `NORMS.md`: precedence, permissions, what is never cut, models, licenses.
+- [`plugins/istari/NORMS.md`](plugins/istari/NORMS.md): precedence, permissions, what is never cut, models, licenses.
 - `plugins/istari/registry/skills.json`: which skill is titular, backup or tool at each step. Each area's table is generated from it.
 
 ## Credits

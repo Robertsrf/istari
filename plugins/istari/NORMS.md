@@ -9,7 +9,7 @@ These rules bind the Istari director, every Istari area and every agent Istari l
 3. The Istari area handling the task.
 4. Each third-party skill's own method.
 
-When two skills conflict, the registry (`plugins/istari/registry/skills.json`) decides: the titular of that step wins. ponytail governs the size of the code.
+When two skills conflict, the registry (`registry/skills.json` in this plugin) decides: the titular of that step wins. ponytail governs the size of the code.
 
 ## Never cut
 

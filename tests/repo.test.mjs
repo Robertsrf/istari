@@ -37,3 +37,13 @@ test('no tracked file contains private names', { skip: existsSync(words) ? false
 test('README exists in English and Spanish with the install command', () => {
   for (const f of ['README.md', 'README.es.md']) assert.ok(read(f).includes('/plugin install istari@emory-studios'), f);
 });
+
+test('bin shims are executable in git (mode 100755)', () => {
+  const out = execFileSync('git', ['ls-files', '-s', 'plugins/istari/bin'], { cwd: root, encoding: 'utf8' });
+  for (const line of out.split('\n').filter((l) => l && !l.endsWith('.cmd'))) assert.ok(line.startsWith('100755'), line);
+});
+
+test('NORMS.md ships inside the plugin', () => {
+  assert.ok(existsSync(join(root, 'plugins', 'istari', 'NORMS.md')));
+  assert.ok(read('plugins/istari/skills/istari/SKILL.md').includes('${CLAUDE_PLUGIN_ROOT}/NORMS.md'));
+});

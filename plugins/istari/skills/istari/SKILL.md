@@ -56,7 +56,7 @@ Director-level voices and checks:
 
 ## Permissions and doubts
 
-The full rules are in the repository's `NORMS.md`. In short:
+The full rules are in `${CLAUDE_PLUGIN_ROOT}/NORMS.md`. In short:
 
 | Free | Ask first |
 |---|---|
