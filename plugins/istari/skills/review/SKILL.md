@@ -16,9 +16,9 @@ Review like the person who will be called when it breaks: correct, safe, holds u
 
 ## Passes
 
-1. Standards and spec: `mattpocock-skills:code-review` (the engineering area's review step).
+1. Standards and spec: follow `mattpocock-skills:code-review` (the engineering area's review step). That skill runs its two axes in parallel subagents: in S and M changes run both axes inline yourself; in L changes ask first (two subagents).
 2. Simplicity: `simplicity-review`.
-3. Security, when the change touches input, auth, secrets, data or deployment: `/istari:security`.
+3. Security, when the change touches input, auth, secrets, data or deployment: the security area (read `${CLAUDE_PLUGIN_ROOT}/skills/security/SKILL.md` and follow it).
 4. Visual craft, when there is an interface or public copy: `craft-review`.
 5. L changes and design documents: `cold-review` with fresh-context reviewers (ask first; say how many and which model).
 

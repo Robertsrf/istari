@@ -22,6 +22,8 @@ Golden rule: **small, verified steps**. Nothing is done until a test you watched
 
 Each step uses the titular skill in the table; the backup only when the titular is missing or does not fit, and you say so.
 
+The `review` titular (`mattpocock-skills:code-review`) runs its two axes in parallel subagents: in S and M tasks run both axes inline yourself; in L tasks ask before launching them.
+
 ## Routing
 
 <!-- istari:routing:start -->

@@ -37,3 +37,13 @@ test('every plugin:skill id cited in skill prose exists in the registry', () => 
   }
   assert.deepEqual(bad, []);
 });
+
+test('skill prose never tells the model to run an /istari: command (areas are read, not invoked)', () => {
+  const bad = [];
+  for (const dir of skills) {
+    const text = readFileSync(join(root, dir, 'SKILL.md'), 'utf8')
+      .replace(/<!-- istari:routing:start -->[\s\S]*?<!-- istari:routing:end -->/, '');
+    for (const [m] of text.matchAll(/`\/istari:[a-z-]+`/g)) bad.push(`${dir}: ${m}`);
+  }
+  assert.deepEqual(bad, []);
+});

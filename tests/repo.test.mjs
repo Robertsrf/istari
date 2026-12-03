@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -53,5 +53,14 @@ test('both READMEs list every area command in the registry', () => {
   for (const f of ['README.md', 'README.es.md']) {
     const text = read(f);
     for (const c of commands) assert.ok(text.includes(`\`${c}\``), `${f} is missing ${c}`);
+  }
+});
+
+test('the nova-cz credit names every skill adapted from it', () => {
+  const novaRow = read('CREDITS.md').split('\n').find((l) => l.includes('nova-cz/claude-skills'));
+  const skillsDir = join(root, 'plugins', 'istari', 'skills');
+  for (const d of readdirSync(skillsDir)) {
+    const m = /Adapted from \*([\w-]+)\* by nova-cz/.exec(read(`plugins/istari/skills/${d}/SKILL.md`));
+    if (m) assert.ok(novaRow.includes(m[1]), `CREDITS nova-cz row is missing ${m[1]}`);
   }
 });

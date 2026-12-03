@@ -20,7 +20,7 @@ A council that agrees on everything is a mirror. Every council has a dissenter.
 |---|---|---|
 | Planner | `istari-planner` agent, or you inline | Always |
 | Simplicity | `simplicity-review` (ponytail) | There is code |
-| Security | `/istari:security` | Data, user input, auth or deployment is involved |
+| Security | the security area (read `${CLAUDE_PLUGIN_ROOT}/skills/security/SKILL.md` and follow it) | Data, user input, auth or deployment is involved |
 | Visual craft | `craft-review` | There is an interface or public text |
 | Cold reviewer | `cold-review` (Goldfish reviewers) | L tasks and design documents |
 | Dissenter | The voice that clashes most with where the plan leans | Always: writes three concrete reasons against the chosen option |

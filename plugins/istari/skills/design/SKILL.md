@@ -45,7 +45,7 @@ This area does not replace the specialist skills: it decides which one runs at e
 ## 6. Before shipping
 
 - Run `pre-ship` (craft audit for generated-looking UI).
-- If there are forms, APIs or keys, run `/istari:security` before deploying. Ask before any deploy.
+- If there are forms, APIs or keys, apply the security area (read `${CLAUDE_PLUGIN_ROOT}/skills/security/SKILL.md` and follow it) before deploying. Ask before any deploy.
 
 ## Routing
 

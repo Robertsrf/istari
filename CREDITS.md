@@ -4,7 +4,7 @@ Istari coordinates the work of other authors. It calls their plugins and skills,
 
 | Source | Repo | License | What Istari does with it |
 |---|---|---|---|
-| nova-cz skills (Miguel Angel Cruz Reyes) | [nova-cz/claude-skills](https://github.com/nova-cz/claude-skills) | MIT | **Adapted:** the engineering area (from *ingenieria-pro*) and the security area (from *seguridad-web*) |
+| nova-cz skills (Miguel Angel Cruz Reyes) | [nova-cz/claude-skills](https://github.com/nova-cz/claude-skills) | MIT | **Adapted:** the engineering area (from *ingenieria-pro*), the security area (from *seguridad-web*) and the design area (from *disenio-web-pro*) |
 | Superpowers (Jesse Vincent) | [obra/superpowers](https://github.com/obra/superpowers) | MIT | Invoked: brainstorming, plans, TDD, debugging, verification, branch finishing |
 | Matt Pocock skills | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | Invoked or read: grilling, to-spec, to-tickets, tdd, code-review, codebase-design, domain-modeling, diagnosing-bugs, pr, implement-spec, git-guardrails-claude-code |
 | Agents by Seth Hobson | [wshobson/agents](https://github.com/wshobson/agents) | MIT | Invoked: backend-development, database-design, python-development, javascript-typescript, backend-api-security |
