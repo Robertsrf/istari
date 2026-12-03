@@ -1,0 +1,44 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { buildContext, BASE_CONTEXT } from '../plugins/istari/hooks/session-start.mjs';
+
+const tmp = () => mkdtempSync(join(tmpdir(), 'istari-hook-'));
+const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+
+function repoWithMap(meta) {
+  const dir = tmp();
+  git(dir, 'init', '-q');
+  git(dir, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'one');
+  const first = git(dir, 'rev-parse', 'HEAD');
+  git(dir, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'two');
+  mkdirSync(join(dir, '.istari', 'map'), { recursive: true });
+  writeFileSync(join(dir, '.istari', 'map', 'meta.json'), meta ?? JSON.stringify({ commit: first }));
+  return dir;
+}
+
+test('outside a git repo the context is the fixed text, at most 15 lines', () => {
+  const ctx = buildContext({ cwd: tmp() });
+  assert.equal(ctx, BASE_CONTEXT);
+  assert.ok(ctx.split('\n').length <= 15);
+  assert.ok(ctx.includes("Reply in the user's language."));
+});
+
+test('a map one commit behind adds the staleness line', () => {
+  assert.ok(buildContext({ cwd: repoWithMap() }).endsWith('is 1 commits behind; suggest /istari:map update.'));
+});
+
+test('a broken meta.json adds no line and does not throw', () => {
+  assert.equal(buildContext({ cwd: repoWithMap('{') }), BASE_CONTEXT);
+});
+
+test('the hook prints SessionStart JSON', () => {
+  const script = fileURLToPath(new URL('../plugins/istari/hooks/session-start.mjs', import.meta.url));
+  const out = JSON.parse(execFileSync(process.execPath, [script], { cwd: tmp(), encoding: 'utf8' }));
+  assert.equal(out.hookSpecificOutput.hookEventName, 'SessionStart');
+  assert.equal(out.hookSpecificOutput.additionalContext, BASE_CONTEXT);
+});
