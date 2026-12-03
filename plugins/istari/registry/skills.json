@@ -99,6 +99,10 @@
     "disenio-web-pro",
     "seguridad-web"
   ],
+  "extraMarketplaces": {
+    "agent-browser": "vercel-labs/agent-browser",
+    "claude-plugins-official": "anthropics/claude-plugins-official"
+  },
   "skills": [
     {
       "id": "ponytail:ponytail-review",

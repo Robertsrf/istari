@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// istari-locate <id> | istari-doctor | istari-map <symbols|meta|stale|check> [root]
+// istari-locate <id> | istari-doctor | istari-map <symbols|meta|stale|check> [root] | istari-extras [--yes]
 import { homedir } from 'node:os';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { loadRegistry } from './registry.mjs';
 import { locate, doctor, formatDoctor } from './skills-index.mjs';
 import { buildSymbolIndex, renderSymbols, mapStatus, checkMap } from './map.mjs';
+import { planExtras, formatPlan, runExtras } from './extras.mjs';
 
 const [cmd, ...args] = process.argv.slice(2);
 const home = homedir();
@@ -47,6 +48,10 @@ if (cmd === 'locate') {
   catch (e) { console.log(`Istari doctor could not finish: ${e.message}`); }
 } else if (cmd === 'map') {
   map(args[0], args[1]);
+} else if (cmd === 'extras') {
+  const steps = planExtras(loadRegistry());
+  if (args.includes('--yes')) process.exit(runExtras(steps));
+  console.log(formatPlan(steps));
 } else {
   console.error('usage: cli.mjs locate <id> | doctor | map <symbols|meta|stale|check> [root]');
   process.exit(2);
