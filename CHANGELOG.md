@@ -7,6 +7,10 @@ All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog
 ### Added
 - The `istari` director: sizes each task (S, M, L), routes it to an area and to one titular skill per step, verifies and reports the skills it used.
 - Areas: `/istari:engineering` (adapted from nova-cz's ingenieria-pro), `/istari:security` (adapted from nova-cz's seguridad-web), `/istari:design` (adapted from nova-cz's disenio-web-pro), `/istari:content`, `/istari:video` and `/istari:docs`, each usable on its own.
+- `/istari:map` with `istari-map` (symbol index without a model, map metadata, staleness and drift checks): areas, business rules and calculations, flows, glossary and questions in `.istari/map/`.
+- `/istari:setup` (project profile, cleanup, extras, map) and `/istari:maintain` (update, audit, propose registry changes).
+- `istari-extras`: shows and, with `--yes`, installs the optional extras.
+- `istari-doctor` also reports newly blocked skills and candidates; respects disabled plugins and loose copies.
 - `/istari:council` (voices with a dissenter) and `/istari:review` (cold review with a verdict).
 - A skill may serve several steps in the registry (for example impeccable as a build backup and as a craft critic).
 - Agents with a fixed model: `istari-scout` (haiku), `istari-writer` (sonnet), `istari-planner` and `istari-reviewer` (opus).
@@ -23,7 +27,9 @@ All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog
 - content: Corey Haines's `marketing-skills` for context, research, strategy, copy, editing, social, SMS, offers and council.
 - video: `marketing-skills:video`, `remotion-video-creation`, `manim-video`, `video-editing` (extras).
 - docs: `document-skills` (docx, pdf, pptx, xlsx), `mattpocock-skills:writing-for-agents`, `living-docs-governance` and `perfect-docs` (extras).
+- map: `android-reverse-engineering` (extra, own or authorized apps only), `codebase-onboarding` (extra), `mattpocock-skills:domain-modeling`.
+- setup: `claude-code-setup:claude-automation-recommender`.
 - security: `supply-chain-risk-auditor`, `static-analysis:semgrep`, `backend-api-security` security coder, `security-review` as titulars; `security-guidance` hooks.
 
 ### Dependencies
-- superpowers, security-guidance (claude-plugins-official); ponytail; egm; mattpocock-skills (mattpocock); backend-development, database-design, python-development, javascript-typescript, backend-api-security (claude-code-workflows); static-analysis, supply-chain-risk-auditor (trailofbits); frontend-design (claude-plugins-official); ui-ux-pro-max; emil (emilkowalski); impeccable; unslop; marketing-skills (marketingskills); document-skills (anthropic-agent-skills).
+- superpowers, security-guidance (claude-plugins-official); ponytail; egm; mattpocock-skills (mattpocock); backend-development, database-design, python-development, javascript-typescript, backend-api-security (claude-code-workflows); static-analysis, supply-chain-risk-auditor (trailofbits); frontend-design (claude-plugins-official); ui-ux-pro-max; emil (emilkowalski); impeccable; unslop; marketing-skills (marketingskills); document-skills (anthropic-agent-skills); claude-code-setup (claude-plugins-official).

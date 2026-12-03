@@ -21,6 +21,7 @@ Un plugin director para Claude Code. Seguramente tienes decenas de skills de dis
    /reload-plugins
    ```
 4. Comprueba la instalación: corre `istari-doctor` en la terminal que usa Claude (el `bin/` de Istari queda en ese PATH).
+5. En cada proyecto, corre `/istari:setup` una vez. Te ofrece las extras opcionales (las guías web de Vercel, agent-browser, Context7 y algunas skills de ECC y de Matt Pocock) y el mapa del proyecto.
 
 **Requisitos:** Claude Code 2.1.323 o posterior, Node.js 18+ y git.
 
@@ -40,10 +41,14 @@ Pide lo que necesites. En cualquier tarea que no sea trivial, primero se carga e
 | `/istari:docs` | Word, PDF, presentaciones, hojas de cálculo, documentos para agentes, documentación viva, sitios de documentación |
 | `/istari:council` | Opiniones cortas sobre una decisión que pesa, con un disidente |
 | `/istari:review` | Revisión en frío de un diff, una rama o un documento, con veredicto |
-| `istari-doctor` (terminal) | Skills que faltan, duplicados, directores que compiten, skills de riesgo crítico |
+| `/istari:map` | Un mapa del proyecto para Claude: símbolos, áreas, reglas de negocio y cálculos, flujos, glosario, preguntas abiertas (`init`, `update`, `explain`, `trace`, `check`) |
+| `/istari:setup` | Primera vez en un proyecto: preguntas de stack y hosting, `.istari/profile.md`, limpieza, extras, mapa |
+| `/istari:maintain` | Actualiza todo, revisa lo instalado y propone cambios al registro |
+| `istari-doctor` (terminal) | Skills que faltan, duplicados, directores que compiten, skills de riesgo crítico, bloqueadas y candidatas |
+| `istari-map` (terminal) | `symbols`, `meta`, `stale`, `check` para `.istari/map/` |
+| `istari-extras` (terminal) | Muestra las extras opcionales; `--yes` las instala |
 | `istari-locate <id>` (terminal) | Ruta del SKILL.md de una skill |
 
-Próximamente: el mapa del código del proyecto (`/istari:map`), la preparación de proyectos (`/istari:setup`), el mantenimiento (`/istari:maintain`) y el instalador de extras opcionales.
 
 ## Actualizar
 
@@ -71,6 +76,8 @@ claude plugin prune
 | Hay otro plugin director instalado (por ejemplo nova-cz) | Compite con Istari. Istari le indica a Claude que lo ignore; desinstálalo con `claude plugin uninstall <nombre>`. |
 | `context7` no responde | Necesita autorización: corre `/mcp` en una sesión interactiva. Mientras tanto Istari usa la búsqueda web. |
 | Rutas con espacios | Están soportadas. Si un comando falla, pon la ruta entre comillas. |
+| agent-browser se cuelga (pasa en Windows) | Istari usa Playwright (`webapp-testing`) y lo avisa. |
+| El mapa quedó viejo | Al iniciar la sesión se avisa cuántos commits atrás va; corre `/istari:map update`. |
 | Una skill dice que no se puede invocar | Es normal en las skills con `disable-model-invocation`. Istari las lee con `istari-locate`. |
 
 ## Cómo decide

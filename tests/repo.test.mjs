@@ -52,7 +52,7 @@ test('both READMEs list every area command in the registry', () => {
   const commands = Object.values(loadRegistry().areas).map((a) => a.command).filter(Boolean);
   for (const f of ['README.md', 'README.es.md']) {
     const text = read(f);
-    for (const c of commands) assert.ok(text.includes(`\`${c}\``), `${f} is missing ${c}`);
+    for (const c of commands) assert.ok(text.includes(`| \`${c}\` |`), `${f} table is missing ${c}`);
   }
 });
 
