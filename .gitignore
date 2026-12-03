@@ -7,3 +7,4 @@ node_modules/
 .superpowers/
 .istari/
 plugins/istari/evals/results/
+.eval-build/
