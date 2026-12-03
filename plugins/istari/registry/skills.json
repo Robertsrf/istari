@@ -68,6 +68,16 @@
         "offer",
         "council"
       ]
+    },
+    "video": {
+      "command": "/istari:video",
+      "summary": "Video: choose the approach, programmatic video with code, animated explainers, editing",
+      "steps": [
+        "strategy",
+        "programmatic",
+        "explainer",
+        "edit"
+      ]
     }
   },
   "competitors": [
@@ -877,6 +887,54 @@
       "role": "tool",
       "invocation": "skill",
       "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:video",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "area": "video",
+      "step": "strategy",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "remotion-video-creation",
+      "source": "extra:affaan-m/everything-claude-code",
+      "repo": "affaan-m/everything-claude-code",
+      "license": "MIT",
+      "area": "video",
+      "step": "programmatic",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "manim-video",
+      "source": "extra:affaan-m/everything-claude-code",
+      "repo": "affaan-m/everything-claude-code",
+      "license": "MIT",
+      "area": "video",
+      "step": "explainer",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "video-editing",
+      "source": "extra:affaan-m/everything-claude-code",
+      "repo": "affaan-m/everything-claude-code",
+      "license": "MIT",
+      "area": "video",
+      "step": "edit",
+      "role": "titular",
+      "invocation": "skill",
       "risk": "ok",
       "notes": ""
     }
