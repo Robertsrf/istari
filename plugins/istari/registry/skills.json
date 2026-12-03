@@ -78,6 +78,19 @@
         "explainer",
         "edit"
       ]
+    },
+    "docs": {
+      "command": "/istari:docs",
+      "summary": "Documents: Word, PDF, slides, spreadsheets, docs written for agents, living project docs, documentation sites",
+      "steps": [
+        "word",
+        "pdf",
+        "slides",
+        "spreadsheet",
+        "agent-docs",
+        "living-docs",
+        "docs-site"
+      ]
     }
   },
   "competitors": [
@@ -933,6 +946,90 @@
       "license": "MIT",
       "area": "video",
       "step": "edit",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "document-skills:docx",
+      "source": "plugin:document-skills@anthropic-agent-skills",
+      "repo": "anthropics/skills",
+      "license": "Apache-2.0",
+      "area": "docs",
+      "step": "word",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "document-skills:pdf",
+      "source": "plugin:document-skills@anthropic-agent-skills",
+      "repo": "anthropics/skills",
+      "license": "Apache-2.0",
+      "area": "docs",
+      "step": "pdf",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "document-skills:pptx",
+      "source": "plugin:document-skills@anthropic-agent-skills",
+      "repo": "anthropics/skills",
+      "license": "Apache-2.0",
+      "area": "docs",
+      "step": "slides",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "document-skills:xlsx",
+      "source": "plugin:document-skills@anthropic-agent-skills",
+      "repo": "anthropics/skills",
+      "license": "Apache-2.0",
+      "area": "docs",
+      "step": "spreadsheet",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "mattpocock-skills:writing-for-agents",
+      "source": "plugin:mattpocock-skills@mattpocock",
+      "repo": "mattpocock/skills",
+      "license": "MIT",
+      "area": "docs",
+      "step": "agent-docs",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "living-docs-governance",
+      "source": "extra:affaan-m/everything-claude-code",
+      "repo": "affaan-m/everything-claude-code",
+      "license": "MIT",
+      "area": "docs",
+      "step": "living-docs",
+      "role": "titular",
+      "invocation": "skill",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "perfect-docs",
+      "source": "extra:mattpocock/skills",
+      "repo": "mattpocock/skills",
+      "license": "MIT",
+      "area": "docs",
+      "step": "docs-site",
       "role": "titular",
       "invocation": "skill",
       "risk": "ok",

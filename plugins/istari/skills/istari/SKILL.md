@@ -47,6 +47,7 @@ Work with general best practice and say in one line that Istari has no area for 
 | design | `/istari:design` | Pages, apps and components with one visual direction: content, DESIGN.md, build, motion, quality, pre-ship check, browser review |
 | content | `/istari:content` | Marketing and editorial content: product context, research, strategy, copy, editing, social, SMS/WhatsApp, offers, a marketing council |
 | video | `/istari:video` | Video: choose the approach, programmatic video with code, animated explainers, editing |
+| docs | `/istari:docs` | Documents: Word, PDF, slides, spreadsheets, docs written for agents, living project docs, documentation sites |
 
 Director-level voices and checks:
 
