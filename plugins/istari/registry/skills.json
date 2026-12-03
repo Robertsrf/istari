@@ -92,6 +92,15 @@
         "living-docs",
         "docs-site"
       ]
+    },
+    "map": {
+      "command": "/istari:map",
+      "summary": "A map of the project for Claude: symbols, areas, business rules and calculations, flows, glossary, open questions; update, explain, trace, check",
+      "steps": [
+        "context",
+        "domain",
+        "apk"
+      ]
     }
   },
   "competitors": [
@@ -1063,6 +1072,42 @@
       "license": "Apache-2.0",
       "risk": "ok",
       "notes": "Critique mode"
+    },
+    {
+      "id": "codebase-onboarding",
+      "source": "extra:affaan-m/everything-claude-code",
+      "repo": "affaan-m/everything-claude-code",
+      "area": "map",
+      "step": "context",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": "Quick onboarding scan when the user cannot answer the first questions"
+    },
+    {
+      "id": "mattpocock-skills:domain-modeling",
+      "source": "plugin:mattpocock-skills@mattpocock",
+      "repo": "mattpocock/skills",
+      "area": "map",
+      "step": "domain",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": "Glossary"
+    },
+    {
+      "id": "android-reverse-engineering",
+      "source": "extra:SimoneAvogadro/android-reverse-engineering-skill",
+      "repo": "SimoneAvogadro/android-reverse-engineering-skill",
+      "area": "map",
+      "step": "apk",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "Apache-2.0",
+      "risk": "medium",
+      "notes": "Only apps the user owns or is authorized to analyze"
     }
   ]
 }

@@ -48,6 +48,7 @@ Work with general best practice and say in one line that Istari has no area for 
 | content | `/istari:content` | Marketing and editorial content: product context, research, strategy, copy, editing, social, SMS/WhatsApp, offers, a marketing council |
 | video | `/istari:video` | Video: choose the approach, programmatic video with code, animated explainers, editing |
 | docs | `/istari:docs` | Documents: Word, PDF, slides, spreadsheets, docs written for agents, living project docs, documentation sites |
+| map | `/istari:map` | A map of the project for Claude: symbols, areas, business rules and calculations, flows, glossary, open questions; update, explain, trace, check |
 
 Director-level voices and checks:
 
