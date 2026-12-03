@@ -1,0 +1,81 @@
+# Istari
+
+*de Emory Studios* · [Read in English](README.md)
+
+Un plugin director para Claude Code. Seguramente tienes decenas de skills de distintos autores y compiten entre sí: tres métodos con sus propios pasos obligatorios, duplicados, reglas inyectadas por hooks que se contradicen. Istari pone un solo director delante de todas. Mide cada tarea, la manda al área correcta y a **una sola skill titular por paso**, convoca un consejo cuando la decisión pesa, verifica con resultados reales y te dice qué skills usó.
+
+> Los Istari fueron enviados a la Tierra Media para aconsejar y unir a los pueblos libres, no para gobernarlos. Istari coordina las skills de otros autores sin reemplazarlas.
+
+## Instalación
+
+1. Agrega el marketplace:
+   ```
+   /plugin marketplace add Robertsrf/istari
+   ```
+2. Instala Istari. Sus dependencias (Superpowers, ponytail, EGM, las skills de Matt Pocock, los agentes de wshobson y Trail of Bits) se instalan con él:
+   ```
+   /plugin install istari@emory-studios
+   ```
+3. Recarga:
+   ```
+   /reload-plugins
+   ```
+4. Comprueba la instalación: corre `istari-doctor` en la terminal que usa Claude (el `bin/` de Istari queda en ese PATH).
+
+**Requisitos:** Claude Code 2.1.323 o posterior, Node.js 18+ y git.
+
+## Primer uso
+
+Pide lo que necesites. En cualquier tarea que no sea trivial, primero se carga el director de Istari: decide el tamaño (S, M o L) y el área, y sigue la tabla de esa área. Para saltarte el director, llama al área directo.
+
+## Comandos (v0.1)
+
+| Comando | Qué hace |
+|---|---|
+| `/istari:engineering` | Construir o cambiar código: entender, spec, diseño, construir con pruebas primero, depurar, revisar, cerrar |
+| `/istari:security` | Secretos, validación en el servidor, autenticación, formularios y abuso, cabeceras, dependencias, revisión final |
+| `istari-doctor` (terminal) | Skills que faltan, duplicados, directores que compiten, skills de riesgo crítico |
+| `istari-locate <id>` (terminal) | Ruta del SKILL.md de una skill |
+
+Próximamente: áreas de diseño, contenido, video y documentos, el consejo, la revisión en frío, el mapa del código del proyecto (`/istari:map`), la preparación de proyectos y el mantenimiento.
+
+## Actualizar
+
+```
+/plugin marketplace update emory-studios
+claude plugin update istari@emory-studios
+/reload-plugins
+```
+Para que se actualice solo: `/plugin` → Marketplaces → emory-studios → activa la actualización automática.
+
+## Desinstalar
+
+```
+claude plugin uninstall istari@emory-studios
+claude plugin prune
+```
+`prune` quita las dependencias que solo Istari necesitaba.
+
+## Problemas frecuentes
+
+| Problema | Qué hacer |
+|---|---|
+| Una dependencia no se instaló | Corre `istari-doctor`; instala el plugin que falta con `/plugin install <nombre>@<marketplace>` y luego `/reload-plugins`. |
+| Skills duplicadas (una copia suelta y otra del plugin) | `istari-doctor` las lista. Borra la copia suelta de `~/.claude/skills/` si ya no la necesitas. |
+| Hay otro plugin director instalado (por ejemplo nova-cz) | Compite con Istari. Istari le indica a Claude que lo ignore; desinstálalo con `claude plugin uninstall <nombre>`. |
+| `context7` no responde | Necesita autorización: corre `/mcp` en una sesión interactiva. Mientras tanto Istari usa la búsqueda web. |
+| Rutas con espacios | Están soportadas. Si un comando falla, pon la ruta entre comillas. |
+| Una skill dice que no se puede invocar | Es normal en las skills con `disable-model-invocation`. Istari las lee con `istari-locate`. |
+
+## Cómo decide
+
+- `NORMS.md`: jerarquía, permisos, lo que nunca se recorta, modelos y licencias.
+- `plugins/istari/registry/skills.json`: qué skill es titular, suplente o herramienta en cada paso. La tabla de cada área se genera desde ahí.
+
+## Créditos
+
+Istari se apoya en el trabajo de muchos autores. Ver [CREDITS.md](CREDITS.md).
+
+## Licencia
+
+MIT © 2026 Emory Studios. Las skills de terceros conservan sus propias licencias.

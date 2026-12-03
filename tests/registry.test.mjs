@@ -63,6 +63,6 @@ test('critical risk requires the excluded role', () => {
   assert.ok(validateRegistry(regWith([entry('p:a', { risk: 'critical' })]), deps)
     .includes('p:a: critical risk must use role excluded'));
 });
-test.todo('the shipped registry is valid against the shipped plugin.json', () => {
+test('the shipped registry is valid against the shipped plugin.json', () => {
   assert.deepEqual(validateRegistry(loadRegistry(), pj), []);
 });

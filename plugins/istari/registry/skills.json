@@ -369,6 +369,90 @@
       "license": "MIT",
       "risk": "ok",
       "notes": ""
+    },
+    {
+      "id": "supply-chain-risk-auditor:supply-chain-risk-auditor",
+      "source": "plugin:supply-chain-risk-auditor@trailofbits",
+      "repo": "trailofbits/skills",
+      "area": "security",
+      "step": "dependencies",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "CC-BY-SA-4.0",
+      "risk": "ok",
+      "notes": "Invoked only, never adapted"
+    },
+    {
+      "id": "static-analysis:semgrep",
+      "source": "plugin:static-analysis@trailofbits",
+      "repo": "trailofbits/skills",
+      "area": "security",
+      "step": "static-analysis",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "CC-BY-SA-4.0",
+      "risk": "ok",
+      "notes": "Invoked only, never adapted"
+    },
+    {
+      "id": "static-analysis:codeql",
+      "source": "plugin:static-analysis@trailofbits",
+      "repo": "trailofbits/skills",
+      "area": "security",
+      "step": "static-analysis",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "CC-BY-SA-4.0",
+      "risk": "ok",
+      "notes": "Invoked only, never adapted"
+    },
+    {
+      "id": "backend-api-security:backend-api-security-backend-security-coder",
+      "source": "plugin:backend-api-security@claude-code-workflows",
+      "repo": "wshobson/agents",
+      "area": "security",
+      "step": "backend",
+      "role": "titular",
+      "invocation": "agent",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "security-review",
+      "source": "builtin",
+      "repo": "",
+      "area": "security",
+      "step": "final-review",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "",
+      "risk": "ok",
+      "notes": "Built into Claude Code"
+    },
+    {
+      "id": "security-guidance",
+      "source": "plugin:security-guidance@claude-plugins-official",
+      "repo": "anthropics/claude-plugins-official",
+      "area": "security",
+      "step": "edit-warnings",
+      "role": "tool",
+      "invocation": "hook",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": "Warnings while editing"
+    },
+    {
+      "id": "git-guardrails-claude-code",
+      "source": "extra:mattpocock/skills",
+      "repo": "mattpocock/skills",
+      "area": "security",
+      "step": "guardrails",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": "Offered via install-extras"
     }
   ]
 }

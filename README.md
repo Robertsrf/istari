@@ -1,0 +1,81 @@
+# Istari
+
+*by Emory Studios* · [Leer en español](README.es.md)
+
+A director plugin for Claude Code. You probably have dozens of skills from different authors, and they compete: three methods with their own mandatory steps, duplicates, rules injected by hooks that contradict each other. Istari puts one director in front of them. It sizes each task, routes it to the right area and to **one titular skill per step**, convenes a council when a decision weighs, verifies with real output, and tells you which skills it used.
+
+> The Istari were sent to Middle-earth to counsel and unite the free peoples, not to rule them. Istari coordinates other authors' skills without replacing them.
+
+## Install
+
+1. Add the marketplace:
+   ```
+   /plugin marketplace add Robertsrf/istari
+   ```
+2. Install Istari. Its dependencies (Superpowers, ponytail, EGM, Matt Pocock's skills, wshobson's agents, Trail of Bits) install with it:
+   ```
+   /plugin install istari@emory-studios
+   ```
+3. Reload:
+   ```
+   /reload-plugins
+   ```
+4. Check the result: run `istari-doctor` in the terminal Claude uses (Istari's `bin/` is on that PATH).
+
+**Requirements:** Claude Code 2.1.323 or later, Node.js 18+, git.
+
+## First use
+
+Just ask for what you need. For any non-trivial task, Istari's director loads first, decides the size (S, M, L) and the area, and follows the area's routing table. To skip the director, call an area directly.
+
+## Commands (v0.1)
+
+| Command | What it does |
+|---|---|
+| `/istari:engineering` | Build or change code: understand, spec, design, build test-first, debug, review, finish |
+| `/istari:security` | Secrets, server-side validation, auth, forms and abuse, headers, dependencies, final review |
+| `istari-doctor` (shell) | Missing skills, duplicates, competing directors, critical-risk skills |
+| `istari-locate <id>` (shell) | Path of a skill's SKILL.md |
+
+Coming next: design, content, video and documents areas, the council, cold review, the project code map (`/istari:map`), project setup and maintenance.
+
+## Update
+
+```
+/plugin marketplace update emory-studios
+claude plugin update istari@emory-studios
+/reload-plugins
+```
+To update automatically: `/plugin` → Marketplaces → emory-studios → enable auto-update.
+
+## Uninstall
+
+```
+claude plugin uninstall istari@emory-studios
+claude plugin prune
+```
+`prune` removes the dependencies that only Istari needed.
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| A dependency did not install | Run `istari-doctor`; install the missing plugin by hand with `/plugin install <name>@<marketplace>`, then `/reload-plugins`. |
+| Duplicate skills (a loose copy and a plugin copy) | `istari-doctor` lists them. Remove the loose copy from `~/.claude/skills/` if you no longer need it. |
+| Another director plugin is installed (for example nova-cz) | It competes with Istari. Istari tells Claude to ignore it; uninstall it with `claude plugin uninstall <name>`. |
+| `context7` does not answer | It needs authorization: run `/mcp` in an interactive session. Istari falls back to web search. |
+| Paths with spaces | Supported. If a shell command fails, quote the path. |
+| A skill says it cannot be invoked | Expected for skills with `disable-model-invocation`. Istari reads them with `istari-locate`. |
+
+## How it decides
+
+- `NORMS.md`: precedence, permissions, what is never cut, models, licenses.
+- `plugins/istari/registry/skills.json`: which skill is titular, backup or tool at each step. Each area's table is generated from it.
+
+## Credits
+
+Istari stands on the work of many authors. See [CREDITS.md](CREDITS.md).
+
+## License
+
+MIT © 2026 Emory Studios. Third-party skills keep their own licenses.
