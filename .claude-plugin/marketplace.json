@@ -1,8 +1,22 @@
 {
   "name": "emory-studios",
   "description": "Emory Studios plugins for Claude Code.",
-  "owner": { "name": "Emory Studios", "url": "https://github.com/Robertsrf" },
-  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official", "ponytail", "egm", "mattpocock", "claude-code-workflows", "trailofbits"],
+  "owner": {
+    "name": "Emory Studios",
+    "url": "https://github.com/Robertsrf"
+  },
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official",
+    "ponytail",
+    "egm",
+    "mattpocock",
+    "claude-code-workflows",
+    "trailofbits",
+    "ui-ux-pro-max-skill",
+    "emilkowalski",
+    "impeccable",
+    "unslop"
+  ],
   "plugins": [
     {
       "name": "istari",

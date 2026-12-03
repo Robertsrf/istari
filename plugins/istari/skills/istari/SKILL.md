@@ -44,6 +44,7 @@ Work with general best practice and say in one line that Istari has no area for 
 |---|---|---|
 | engineering | `/istari:engineering` | Build or change code: understand, spec, design, build test-first, debug, review, finish |
 | security | `/istari:security` | Secrets, input validation, auth, headers, abuse, dependencies and a final review before shipping |
+| design | `/istari:design` | Pages, apps and components with one visual direction: content, DESIGN.md, build, motion, quality, pre-ship check, browser review |
 
 Director-level voices and checks:
 

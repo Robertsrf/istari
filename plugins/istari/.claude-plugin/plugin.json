@@ -2,12 +2,22 @@
   "name": "istari",
   "version": "0.1.0",
   "description": "A director for Claude Code: sizes each task, routes it to the right area and to one titular skill per step, and reports which skills it used.",
-  "author": { "name": "Emory Studios", "url": "https://github.com/Robertsrf" },
+  "author": {
+    "name": "Emory Studios",
+    "url": "https://github.com/Robertsrf"
+  },
   "homepage": "https://github.com/Robertsrf/istari",
   "repository": "https://github.com/Robertsrf/istari",
   "license": "MIT",
-  "keywords": ["orchestrator", "director", "skills", "workflow"],
-  "engines": { "claude-code": ">=2.1.323" },
+  "keywords": [
+    "orchestrator",
+    "director",
+    "skills",
+    "workflow"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.323"
+  },
   "dependencies": [
     "superpowers@claude-plugins-official",
     "security-guidance@claude-plugins-official",
@@ -20,6 +30,11 @@
     "javascript-typescript@claude-code-workflows",
     "backend-api-security@claude-code-workflows",
     "static-analysis@trailofbits",
-    "supply-chain-risk-auditor@trailofbits"
+    "supply-chain-risk-auditor@trailofbits",
+    "frontend-design@claude-plugins-official",
+    "ui-ux-pro-max@ui-ux-pro-max-skill",
+    "emil@emilkowalski",
+    "impeccable@impeccable",
+    "unslop@unslop"
   ]
 }

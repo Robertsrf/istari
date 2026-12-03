@@ -13,3 +13,10 @@ Istari coordinates the work of other authors. It calls their plugins and skills,
 | Elephant-Goldfish Model (Google) | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Apache-2.0 | Invoked: cold-review agents |
 | Claude Code plugins (Anthropic) | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 | Invoked: security-guidance hooks |
 | Context7 (Upstash) | [upstash/context7](https://github.com/upstash/context7) | MIT | Optional: current library documentation over MCP |
+| UI UX Pro Max (Next Level Builder) | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | Invoked: design system and visual direction |
+| impeccable (Paul Bakaus) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Invoked: backup for direction and build, craft critique |
+| Emil Kowalski skills | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | Invoked: animate, choreograph, gestures, apple-design, remove/review animations, design engineering, break-ui, fix-layout-shift |
+| Vercel agent-skills | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | No license declared | **Invoked only, never adapted:** web-design-guidelines, React best practices, composition patterns |
+| unslop (Oleg Kukharuk) | [0design/unslop-skill](https://github.com/0design/unslop-skill) | MIT (code), CC-BY-4.0 (rule canon) | Invoked: pre-ship craft audit |
+| agent-browser (Vercel Labs) | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 | Optional extra: looks at pages in a real browser |
+| Anthropic skills | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | Invoked: webapp-testing (Playwright) |

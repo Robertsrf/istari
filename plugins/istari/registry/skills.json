@@ -38,6 +38,21 @@
         "edit-warnings",
         "guardrails"
       ]
+    },
+    "design": {
+      "command": "/istari:design",
+      "summary": "Pages, apps and components with one visual direction: content, DESIGN.md, build, motion, quality, pre-ship check, browser review",
+      "steps": [
+        "content",
+        "direction",
+        "build",
+        "stack-practices",
+        "motion",
+        "trim-motion",
+        "quality",
+        "pre-ship",
+        "browser"
+      ]
     }
   },
   "competitors": [
@@ -453,6 +468,246 @@
       "license": "MIT",
       "risk": "ok",
       "notes": "Offered via install-extras"
+    },
+    {
+      "id": "ui-ux-pro-max:ui-ux-pro-max",
+      "source": "plugin:ui-ux-pro-max@ui-ux-pro-max-skill",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "area": "design",
+      "step": "direction",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "impeccable:impeccable",
+      "source": "plugin:impeccable@impeccable",
+      "repo": "pbakaus/impeccable",
+      "area": "design",
+      "step": "direction",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": "Also captures an existing design system"
+    },
+    {
+      "id": "ui-ux-pro-max:design-system",
+      "source": "plugin:ui-ux-pro-max@ui-ux-pro-max-skill",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "area": "design",
+      "step": "direction",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "frontend-design:frontend-design",
+      "source": "plugin:frontend-design@claude-plugins-official",
+      "repo": "anthropics/claude-plugins-official",
+      "area": "design",
+      "step": "build",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "impeccable:impeccable",
+      "source": "plugin:impeccable@impeccable",
+      "repo": "pbakaus/impeccable",
+      "area": "design",
+      "step": "build",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "vercel-react-best-practices",
+      "source": "extra:vercel-labs/agent-skills",
+      "repo": "vercel-labs/agent-skills",
+      "area": "design",
+      "step": "stack-practices",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "none declared (invoke only)",
+      "risk": "ok",
+      "notes": "React only"
+    },
+    {
+      "id": "vercel-composition-patterns",
+      "source": "extra:vercel-labs/agent-skills",
+      "repo": "vercel-labs/agent-skills",
+      "area": "design",
+      "step": "stack-practices",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "none declared (invoke only)",
+      "risk": "ok",
+      "notes": "React only"
+    },
+    {
+      "id": "emil:animate",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "motion",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:choreograph",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "motion",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:gestures",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "motion",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:apple-design",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "motion",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:remove-animations",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "trim-motion",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:review-animations",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "trim-motion",
+      "role": "suplente",
+      "invocation": "read-file",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "web-design-guidelines",
+      "source": "extra:vercel-labs/agent-skills",
+      "repo": "vercel-labs/agent-skills",
+      "area": "design",
+      "step": "quality",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "none declared (invoke only)",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:emil-design-eng",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "quality",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:break-ui",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "quality",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "emil:fix-layout-shift",
+      "source": "plugin:emil@emilkowalski",
+      "repo": "emilkowalski/skills",
+      "area": "design",
+      "step": "quality",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "unslop:audit",
+      "source": "plugin:unslop@unslop",
+      "repo": "0design/unslop-skill",
+      "area": "design",
+      "step": "pre-ship",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT AND CC-BY-4.0",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "agent-browser:agent-browser",
+      "source": "extra:agent-browser@agent-browser",
+      "repo": "vercel-labs/agent-browser",
+      "area": "design",
+      "step": "browser",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": "Needs the agent-browser CLI"
+    },
+    {
+      "id": "webapp-testing",
+      "source": "extra:anthropics/skills",
+      "repo": "anthropics/skills",
+      "area": "design",
+      "step": "browser",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": "Playwright"
     }
   ]
 }
