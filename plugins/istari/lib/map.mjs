@@ -6,7 +6,8 @@ import { execFileSync } from 'node:child_process';
 // shortcut: regex per line, not a parser; misses nested and dynamic definitions. Upgrade to tree-sitter if the map must be exact.
 const P = {
   js: [
-    [/^export\s+(?:default\s+)?(?:async\s+)?(function\*?|class|const|let|var|interface|type|enum)\s+([A-Za-z_$][\w$]*)/, 1, 2],
+    [/^(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/, 'function', 1],
+    [/^export\s+(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?(?:async\s+)?(const\s+enum|function\*?|class|const|let|var|interface|type|enum)\s+([A-Za-z_$][\w$]*)/, 1, 2],
     [/^(?:async\s+)?(function)\*?\s+([A-Za-z_$][\w$]*)/, 1, 2],
     [/^module\.exports\.([A-Za-z_$][\w$]*)\s*=/, 'export', 1],
   ],
@@ -33,14 +34,14 @@ const P = {
   ],
 };
 const LANG = { js: 'js', jsx: 'js', ts: 'js', tsx: 'js', mjs: 'js', cjs: 'js', py: 'py', kt: 'kt', kts: 'kt', java: 'java', go: 'go', rs: 'rs', php: 'php', dart: 'dart' };
-const KIND = { 'function*': 'function', let: 'const', var: 'const', fun: 'function' };
+const KIND = { 'function*': 'function', let: 'const', var: 'const', fun: 'function', 'const enum': 'enum' };
 const SKIP_DIR = new Set(['node_modules', '.git', 'dist', 'build', 'out', 'vendor', 'venv', '.venv', '__pycache__', 'coverage', '.next', 'target', '.istari', '.gradle', 'test', 'tests', '__tests__', 'spec']);
 const SKIP_FILE = /(\.min\.|\.test\.|\.spec\.|_test\.)/;
 const MAX_BYTES = 1_000_000;
 
 export function extractSymbols(text, lang) {
   const out = [];
-  text.split(/\r?\n/).forEach((line, i) => {
+  text.replace(/^﻿/, '').split(/\r?\n/).forEach((line, i) => {
     for (const [re, kind, name] of P[lang] || []) {
       const m = re.exec(line);
       if (!m) continue;
@@ -104,7 +105,8 @@ export function renderSymbols(index) {
 
 export function mapStatus(cwd) {
   const meta = join(cwd, '.istari', 'map', 'meta.json');
-  if (!existsSync(meta)) return { exists: false, behind: null };
+  if (!existsSync(join(cwd, '.istari', 'map', 'INDEX.md'))) return { exists: false, behind: null };
+  if (!existsSync(meta)) return { exists: true, behind: null };
   try {
     const { commit } = JSON.parse(readFileSync(meta, 'utf8'));
     if (!/^[0-9a-f]{7,64}$/i.test(commit || '')) return { exists: true, behind: null };
@@ -115,7 +117,7 @@ export function mapStatus(cwd) {
   }
 }
 
-const CITED = [/`([\w@./-]+\.[A-Za-z0-9]+)(?::\d+)?`/g, /(?<![\w/`])([\w@.-]+(?:\/[\w@.-]+)+\.[A-Za-z0-9]+):\d+/g];
+const CITED = [/`([\w@./-]+\.[A-Za-z0-9]+)(?::\d+)?`/g, /(?<![\w/`.:])([\w@.-]+(?:\/[\w@.-]+)+\.[A-Za-z0-9]+):\d+/g];
 
 export function checkMap(root) {
   const dir = join(root, '.istari', 'map');

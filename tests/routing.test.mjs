@@ -76,3 +76,14 @@ test('syncBlocks writes the core table into council and review', () => {
   assert.equal(syncBlocks(root, reg, { write: true }).changed.length, 2);
   assert.ok(readFileSync(join(root, 'skills', 'review', 'SKILL.md'), 'utf8').includes('p:v'));
 });
+
+test('the council table shows only council voices, not verify', () => {
+  const r = { ...reg, areas: { ...reg.areas, core: { command: null, summary: 'core', steps: ['simplicity-review', 'verify'] } },
+    skills: [...reg.skills, { id: 'p:simple', area: 'core', step: 'simplicity-review', role: 'titular', invocation: 'skill' }] };
+  const root = mkdtempSync(join(tmpdir(), 'istari-'));
+  for (const s of ['council', 'review']) { mkdirSync(join(root, 'skills', s), { recursive: true }); writeFileSync(join(root, 'skills', s, 'SKILL.md'), `${START}\n${END}\n`); }
+  syncBlocks(root, r, { write: true });
+  const council = readFileSync(join(root, 'skills', 'council', 'SKILL.md'), 'utf8');
+  assert.ok(council.includes('p:simple') && !council.includes('p:v'));
+  assert.ok(readFileSync(join(root, 'skills', 'review', 'SKILL.md'), 'utf8').includes('p:v'));
+});

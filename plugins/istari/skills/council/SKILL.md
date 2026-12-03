@@ -10,7 +10,7 @@ A council that agrees on everything is a mirror. Every council has a dissenter.
 
 ## When
 
-- **S tasks: never.** Say in one line that the task is too small for a council and continue.
+- **S tasks** (clear, at most 2 files, no decisions): **never.** Say in one line that the task is too small for a council and continue.
 - **M tasks:** only when the decision is irreversible or crosses areas.
 - **L tasks:** always, before the plan is executed.
 
@@ -44,7 +44,6 @@ A council that agrees on everything is a mirror. Every council has a dissenter.
 |---|---|---|---|---|
 | simplicity-review | `ponytail:ponytail-review` | — | — | Skill `ponytail:ponytail-review` |
 | cold-review | `egm:egm-synthesizer` | — | — | Agent `egm:egm-synthesizer` |
-| verify | `superpowers:verification-before-completion` | — | — | Skill `superpowers:verification-before-completion` |
 | craft-review | `unslop:audit` | `impeccable:impeccable` | — | Skill `unslop:audit`; Skill `impeccable:impeccable` |
 <!-- istari:routing:end -->
 

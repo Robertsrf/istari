@@ -38,7 +38,7 @@ This area does not replace the specialist skills: it decides which one runs at e
 ## 5. Look at it
 
 - Open the page at 1440 px and at 390 px with the `browser` step, take screenshots, navigate and try the forms.
-- If agent-browser fails or hangs (it can on Windows), use the backup (Playwright) and say so in one line.
+- If agent-browser fails or hangs (no response in about 60 s; it can happen on Windows), use the backup (Playwright) and say so in one line.
 - Run the `quality` step: accessibility, contrast, visible focus, touch targets, layout shift.
 - Fix, capture again, and show the user the before and after.
 

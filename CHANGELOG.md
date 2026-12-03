@@ -20,9 +20,8 @@ All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog
 - `NORMS.md`, `CREDITS.md`, README in English and Spanish.
 
 ### Skills
-- core: `ponytail:ponytail-review` (simplicity review), `egm:egm-synthesizer` (cold review), `superpowers:verification-before-completion` (verify).
+- core: `ponytail:ponytail-review` (simplicity review), `egm:egm-synthesizer` (cold review), `superpowers:verification-before-completion` (verify), `unslop:audit` (craft review, backup `impeccable:impeccable`).
 - engineering: `superpowers:brainstorming`, `superpowers:writing-plans`, `mattpocock-skills:to-spec`, `mattpocock-skills:codebase-design`, `context7`, `mattpocock-skills:tdd`, `superpowers:systematic-debugging`, `mattpocock-skills:code-review`, `superpowers:finishing-a-development-branch`, `superpowers:subagent-driven-development` as titulars.
-- core: `unslop:audit` (craft review, backup `impeccable:impeccable`).
 - design: `ui-ux-pro-max:ui-ux-pro-max`, `frontend-design:frontend-design`, `emil:animate`, `emil:remove-animations`, `web-design-guidelines` (extra), `unslop:audit`, `agent-browser:agent-browser` (extra) as titulars.
 - content: Corey Haines's `marketing-skills` for context, research, strategy, copy, editing, social, SMS, offers and council.
 - video: `marketing-skills:video`, `remotion-video-creation`, `manim-video`, `video-editing` (extras).

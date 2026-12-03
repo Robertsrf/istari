@@ -6,7 +6,7 @@ Istari coordinates the work of other authors. It calls their plugins and skills,
 |---|---|---|---|
 | nova-cz skills (Miguel Angel Cruz Reyes) | [nova-cz/claude-skills](https://github.com/nova-cz/claude-skills) | MIT | **Adapted:** the engineering area (from *ingenieria-pro*), the security area (from *seguridad-web*) and the design area (from *disenio-web-pro*) |
 | Superpowers (Jesse Vincent) | [obra/superpowers](https://github.com/obra/superpowers) | MIT | Invoked: brainstorming, plans, TDD, debugging, verification, branch finishing |
-| Matt Pocock skills | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | Invoked or read: grilling, to-spec, to-tickets, tdd, code-review, codebase-design, domain-modeling, diagnosing-bugs, pr, implement-spec, git-guardrails-claude-code |
+| Matt Pocock skills | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | Invoked or read: grilling, to-spec, to-tickets, tdd, code-review, codebase-design, domain-modeling, diagnosing-bugs, pr, implement-spec, writing-for-agents; extras git-guardrails-claude-code and perfect-docs |
 | Agents by Seth Hobson | [wshobson/agents](https://github.com/wshobson/agents) | MIT | Invoked: backend-development, database-design, python-development, javascript-typescript, backend-api-security |
 | Trail of Bits skills | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 | **Invoked only, never adapted:** static-analysis (semgrep, codeql), supply-chain-risk-auditor |
 | ponytail (Dietrich Gebert) | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | Invoked: simplicity review; its rules govern code size |

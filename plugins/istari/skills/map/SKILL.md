@@ -22,7 +22,7 @@ No mode given: `init` if `.istari/map/` does not exist, otherwise `update`. Stat
 
 ## init
 
-1. **Questions first, in one message.** What the product is and who uses it; what the code will not tell you (business context, terms, upcoming changes); which business rules or calculations are critical. If the user cannot answer, scan first and come back with your best guesses to confirm.
+1. **Questions first, in one message.** What the product is and who uses it; what the code will not tell you (business context, terms, upcoming changes); which business rules or calculations are critical. If the user cannot answer, scan first (the `context` step) and come back with your best guesses to confirm.
 2. **Symbols:** run `istari-map symbols` (no model, seconds). It writes `symbols.md`: every top-level function, class and export with `path:line`.
 3. **Walk by levels**, from the entry points (routes, screens, CLI, jobs) inward. Skip generated, vendored and test code. **If more than 15 folders hold code, stop and ask before going on.**
 4. **One area at a time:** read it, write `areas/<area>.md` (template in `references/templates.md`: interface, invariants, side effects, key files with `path:line`), then drop the details from your working memory and move to the next area. Never hold the whole codebase at once.

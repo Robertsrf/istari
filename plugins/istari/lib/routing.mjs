@@ -17,9 +17,10 @@ const HOW = {
 
 const code = (s) => `\`${s.id}\``;
 
-export function renderAreaTable(reg, area) {
+export function renderAreaTable(reg, area, onlySteps = null) {
   const rows = ['| Step | Titular | Backup | Also | How to call |', '|---|---|---|---|---|'];
   for (const step of reg.areas[area].steps) {
+    if (onlySteps && !onlySteps.includes(step)) continue;
     const here = reg.skills.filter((s) => s.area === area && s.step === step && s.role !== 'excluded');
     if (!here.length) continue;
     const pick = (role) => here.filter((s) => s.role === role);
@@ -53,7 +54,10 @@ export function syncBlocks(pluginRoot, reg, { write }) {
     .map((a) => [a, renderAreaTable(reg, a)]);
   const director = `${renderAreasTable(reg)}\n\nDirector-level voices and checks:\n\n${reg.areas.core ? renderAreaTable(reg, 'core') : ''}`;
   targets.push(['istari', director]);
-  if (reg.areas.core) for (const s of ['council', 'review']) targets.push([s, renderAreaTable(reg, 'core')]);
+  if (reg.areas.core) {
+    targets.push(['council', renderAreaTable(reg, 'core', ['simplicity-review', 'cold-review', 'craft-review'])]);
+    targets.push(['review', renderAreaTable(reg, 'core')]);
+  }
   const changed = [];
   for (const [skill, body] of targets) {
     const file = join(pluginRoot, 'skills', skill, 'SKILL.md');

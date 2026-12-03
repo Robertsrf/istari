@@ -49,6 +49,7 @@ test('renderSymbols lists name, kind and path:line', () => {
 test('mapStatus: an old meta.json without commit is unknown', () => {
   const root = tmp();
   put(root, '.istari/map/meta.json', '{}');
+  put(root, '.istari/map/INDEX.md', '# map');
   assert.deepEqual(mapStatus(root), { exists: true, behind: null });
   assert.deepEqual(mapStatus(tmp()), { exists: false, behind: null });
 });
@@ -104,4 +105,29 @@ test('check does not report the map\'s own files', () => {
   put(root, '.istari/map/areas/billing.md', '# Billing');
   put(root, '.istari/map/INDEX.md', 'See `areas/billing.md`.\n');
   assert.deepEqual(checkMap(root), []);
+});
+
+test('extractSymbols: more TypeScript forms and a BOM on line 1', () => {
+  const src = '﻿export function first() {}\nexport const enum CE { A }\nexport abstract class Base {}\nexport declare function decl(): void;\nconst App = () => null;\nexport default App;\n';
+  assert.deepEqual(extractSymbols(src, 'js').map((s) => `${s.line}:${s.name}`), ['1:first', '2:CE', '3:Base', '4:decl', '5:App']);
+});
+
+test('check ignores URLs with a line suffix', () => {
+  const root = tmp();
+  put(root, '.istari/map/INDEX.md', 'Trace: https://example.com/a/b.js:80\n');
+  assert.deepEqual(checkMap(root), []);
+});
+
+test('istari-map stale suggests update when the age is unknown', () => {
+  const root = tmp();
+  put(root, '.istari/map/INDEX.md', '# x');
+  put(root, '.istari/map/meta.json', '{}');
+  const cli = fileURLToPath(new URL('../plugins/istari/lib/cli.mjs', import.meta.url));
+  assert.match(execFileSync(process.execPath, [cli, 'map', 'stale', root], { encoding: 'utf8' }), /unknown.*\/istari:map update/);
+});
+
+test('the map counts as present only when INDEX.md exists', () => {
+  const root = tmp();
+  put(root, '.istari/map/meta.json', '{}');
+  assert.equal(mapStatus(root).exists, false);
 });

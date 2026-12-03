@@ -28,7 +28,7 @@ function map(sub, rootArg) {
     console.log(`wrote ${join(dir, 'meta.json')}`);
   } else if (sub === 'stale') {
     const s = mapStatus(root);
-    console.log(!s.exists ? 'no map' : s.behind === null ? 'unknown' : s.behind === 0 ? 'up to date' : `${s.behind} commits behind`);
+    console.log(!s.exists ? 'no map' : s.behind === null ? 'unknown age; run /istari:map update' : s.behind === 0 ? 'up to date' : `${s.behind} commits behind`);
   } else if (sub === 'check') {
     const missing = checkMap(root);
     if (missing.length) { console.log(`Paths the map cites that no longer exist:\n${missing.map((p) => `  - ${p}`).join('\n')}`); process.exit(1); }

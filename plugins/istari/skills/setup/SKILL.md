@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Steps
 
-1. **Read the project:** its `CLAUDE.md`, manifests and folder layout. Run the `recommend` step for hooks, skills, MCP servers and agents that fit this codebase (report them; install nothing yet).
+1. **Read the project:** its `CLAUDE.md`, manifests and folder layout. Run the `recommend` step for hooks, skills, MCP servers and agents that fit this codebase (report them; install nothing yet). For an unfamiliar codebase, the `onboarding` step gives a quick architecture overview first.
 2. **Ask, in one message**, only what the project does not already say:
    - stack and frameworks;
    - hosting and how it deploys (never assume one);
