@@ -53,6 +53,21 @@
         "pre-ship",
         "browser"
       ]
+    },
+    "content": {
+      "command": "/istari:content",
+      "summary": "Marketing and editorial content: product context, research, strategy, copy, editing, social, SMS/WhatsApp, offers, a marketing council",
+      "steps": [
+        "context",
+        "research",
+        "strategy",
+        "write",
+        "edit",
+        "social",
+        "messaging",
+        "offer",
+        "council"
+      ]
     }
   },
   "competitors": [
@@ -708,6 +723,162 @@
       "license": "Apache-2.0",
       "risk": "ok",
       "notes": "Playwright"
+    },
+    {
+      "id": "marketing-skills:product-marketing",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "context",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "brand-voice",
+      "source": "extra:affaan-m/everything-claude-code",
+      "repo": "affaan-m/everything-claude-code",
+      "area": "content",
+      "step": "context",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:customer-research",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "research",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "builtin:web-search",
+      "source": "builtin",
+      "repo": "",
+      "area": "content",
+      "step": "research",
+      "role": "suplente",
+      "invocation": "tool",
+      "license": "",
+      "risk": "ok",
+      "notes": "WebSearch / WebFetch"
+    },
+    {
+      "id": "marketing-skills:content-strategy",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "strategy",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:copywriting",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "write",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:copy-editing",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "edit",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:social",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "social",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:sms",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "messaging",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:offers",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "offer",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:marketing-psychology",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "offer",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:marketing-council",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "content",
+      "step": "council",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "marketing-skills:copywriting",
+      "source": "plugin:marketing-skills@marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "area": "design",
+      "step": "content",
+      "role": "tool",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
     }
   ]
 }

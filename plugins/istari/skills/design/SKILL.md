@@ -52,6 +52,7 @@ This area does not replace the specialist skills: it decides which one runs at e
 <!-- istari:routing:start -->
 | Step | Titular | Backup | Also | How to call |
 |---|---|---|---|---|
+| content | — | — | `marketing-skills:copywriting` | Skill `marketing-skills:copywriting` |
 | direction | `ui-ux-pro-max:ui-ux-pro-max` | `impeccable:impeccable` | `ui-ux-pro-max:design-system` | Skill `ui-ux-pro-max:ui-ux-pro-max`; Skill `impeccable:impeccable`; Skill `ui-ux-pro-max:design-system` |
 | build | `frontend-design:frontend-design` | `impeccable:impeccable` | — | Skill `frontend-design:frontend-design`; Skill `impeccable:impeccable` |
 | stack-practices | — | — | `vercel-react-best-practices`, `vercel-composition-patterns` | Skill `vercel-react-best-practices`; Skill `vercel-composition-patterns` |

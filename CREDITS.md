@@ -20,3 +20,5 @@ Istari coordinates the work of other authors. It calls their plugins and skills,
 | unslop (Oleg Kukharuk) | [0design/unslop-skill](https://github.com/0design/unslop-skill) | MIT (code), CC-BY-4.0 (rule canon) | Invoked: pre-ship craft audit |
 | agent-browser (Vercel Labs) | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 | Optional extra: looks at pages in a real browser |
 | Anthropic skills | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | Invoked: webapp-testing (Playwright) |
+| Marketing skills (Corey Haines) | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | Invoked: product marketing, research, strategy, copywriting, editing, social, SMS, offers, psychology, marketing council, video strategy |
+| Everything Claude Code (Affaan Mustafa) | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | Optional extras: brand-voice, remotion-video-creation, manim-video, video-editing, living-docs-governance, codebase-onboarding |
