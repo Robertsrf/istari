@@ -49,6 +49,8 @@ Work with general best practice and say in one line that Istari has no area for 
 | video | `/istari:video` | Video: choose the approach, programmatic video with code, animated explainers, editing |
 | docs | `/istari:docs` | Documents: Word, PDF, slides, spreadsheets, docs written for agents, living project docs, documentation sites |
 | map | `/istari:map` | A map of the project for Claude: symbols, areas, business rules and calculations, flows, glossary, open questions; update, explain, trace, check |
+| setup | `/istari:setup` | First time in a project: recommend automations, ask stack and hosting, write .istari/profile.md, clean duplicates and competitors, offer extras and the map |
+| maintain | `/istari:maintain` | Update every plugin and skill, audit what is installed against the registry, and propose registry changes without applying them |
 
 Director-level voices and checks:
 

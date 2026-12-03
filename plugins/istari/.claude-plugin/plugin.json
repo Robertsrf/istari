@@ -37,6 +37,7 @@
     "impeccable@impeccable",
     "unslop@unslop",
     "marketing-skills@marketingskills",
-    "document-skills@anthropic-agent-skills"
+    "document-skills@anthropic-agent-skills",
+    "claude-code-setup@claude-plugins-official"
   ]
 }

@@ -11,7 +11,7 @@ Istari coordinates the work of other authors. It calls their plugins and skills,
 | Trail of Bits skills | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 | **Invoked only, never adapted:** static-analysis (semgrep, codeql), supply-chain-risk-auditor |
 | ponytail (Dietrich Gebert) | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | Invoked: simplicity review; its rules govern code size |
 | Elephant-Goldfish Model (Google) | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Apache-2.0 | Invoked: cold-review agents |
-| Claude Code plugins (Anthropic) | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 | Invoked: security-guidance hooks |
+| Claude Code plugins (Anthropic) | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 | Invoked: security-guidance hooks, frontend-design, claude-code-setup (automation recommender) |
 | Context7 (Upstash) | [upstash/context7](https://github.com/upstash/context7) | MIT | Optional: current library documentation over MCP |
 | UI UX Pro Max (Next Level Builder) | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | Invoked: design system and visual direction |
 | impeccable (Paul Bakaus) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Invoked: backup for direction and build, craft critique |

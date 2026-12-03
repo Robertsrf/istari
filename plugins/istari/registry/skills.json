@@ -101,6 +101,21 @@
         "domain",
         "apk"
       ]
+    },
+    "setup": {
+      "command": "/istari:setup",
+      "summary": "First time in a project: recommend automations, ask stack and hosting, write .istari/profile.md, clean duplicates and competitors, offer extras and the map",
+      "steps": [
+        "recommend",
+        "onboarding"
+      ]
+    },
+    "maintain": {
+      "command": "/istari:maintain",
+      "summary": "Update every plugin and skill, audit what is installed against the registry, and propose registry changes without applying them",
+      "steps": [
+        "doctor"
+      ]
     }
   },
   "competitors": [
@@ -1108,6 +1123,30 @@
       "license": "Apache-2.0",
       "risk": "medium",
       "notes": "Only apps the user owns or is authorized to analyze"
+    },
+    {
+      "id": "claude-code-setup:claude-automation-recommender",
+      "source": "plugin:claude-code-setup@claude-plugins-official",
+      "repo": "anthropics/claude-plugins-official",
+      "area": "setup",
+      "step": "recommend",
+      "role": "titular",
+      "invocation": "read-file",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "codebase-onboarding",
+      "source": "extra:affaan-m/everything-claude-code",
+      "repo": "affaan-m/everything-claude-code",
+      "area": "setup",
+      "step": "onboarding",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "MIT",
+      "risk": "ok",
+      "notes": ""
     }
   ]
 }
