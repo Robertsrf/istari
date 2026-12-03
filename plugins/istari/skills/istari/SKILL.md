@@ -56,6 +56,7 @@ Director-level voices and checks:
 | simplicity-review | `ponytail:ponytail-review` | — | — | Skill `ponytail:ponytail-review` |
 | cold-review | `egm:egm-synthesizer` | — | — | Agent `egm:egm-synthesizer` |
 | verify | `superpowers:verification-before-completion` | — | — | Skill `superpowers:verification-before-completion` |
+| craft-review | `unslop:audit` | `impeccable:impeccable` | — | Skill `unslop:audit`; Skill `impeccable:impeccable` |
 <!-- istari:routing:end -->
 
 ## Permissions and doubts

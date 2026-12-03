@@ -7,7 +7,8 @@
       "steps": [
         "simplicity-review",
         "cold-review",
-        "verify"
+        "verify",
+        "craft-review"
       ]
     },
     "engineering": {
@@ -1034,6 +1035,30 @@
       "invocation": "skill",
       "risk": "ok",
       "notes": ""
+    },
+    {
+      "id": "unslop:audit",
+      "source": "plugin:unslop@unslop",
+      "repo": "0design/unslop-skill",
+      "area": "core",
+      "step": "craft-review",
+      "role": "titular",
+      "invocation": "skill",
+      "license": "MIT AND CC-BY-4.0",
+      "risk": "ok",
+      "notes": ""
+    },
+    {
+      "id": "impeccable:impeccable",
+      "source": "plugin:impeccable@impeccable",
+      "repo": "pbakaus/impeccable",
+      "area": "core",
+      "step": "craft-review",
+      "role": "suplente",
+      "invocation": "skill",
+      "license": "Apache-2.0",
+      "risk": "ok",
+      "notes": "Critique mode"
     }
   ]
 }
