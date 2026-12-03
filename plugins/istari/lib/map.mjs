@@ -11,7 +11,11 @@ const P = {
     [/^module\.exports\.([A-Za-z_$][\w$]*)\s*=/, 'export', 1],
   ],
   py: [[/^(?:async\s+)?def\s+([A-Za-z_]\w*)/, 'function', 1], [/^class\s+([A-Za-z_]\w*)/, 'class', 1]],
-  kt: [[/^(?:(?:public|internal|private|data|sealed|abstract|open|enum|inline|value)\s+)*(class|interface|object|fun)\s+(?:<[^>]*>\s*)?([A-Za-z_]\w*)/, 1, 2]],
+  kt: [
+    [/^(?:(?:public|internal|private|protected|data|sealed|abstract|open|enum|inline|value|annotation)\s+)*fun\s+interface\s+([A-Za-z_]\w*)/, 'interface', 1],
+    [/^(?:(?:public|internal|private|protected|data|sealed|abstract|open|enum|inline|value|annotation)\s+)*(class|interface|object)\s+([A-Za-z_]\w*)/, 1, 2],
+    [/^(?:(?:public|internal|private|protected|override|suspend|inline|operator|infix|tailrec|open|abstract)\s+)*fun\s+(?:<[^>]*>\s*)?(?:[\w<>?,. ]+\.)?([A-Za-z_]\w*)\s*\(/, 'function', 1],
+  ],
   java: [
     [/^(?:(?:public|protected|private|abstract|final|static|sealed)\s+)*(class|interface|enum|record)\s+([A-Za-z_]\w*)/, 1, 2],
     [/^ {4}(?:public|protected)\s+(?:static\s+)?(?:final\s+)?[\w<>[\],.?\s]+?\s+([A-Za-z_]\w*)\s*\(/, 'method', 1],
@@ -57,23 +61,25 @@ const keep = (rel, abs) => {
 };
 
 function walk(root, dir = root, acc = []) {
-  for (const name of readdirSync(dir)) {
-    const abs = join(dir, name);
-    let st;
-    try { st = statSync(abs); } catch { continue; }
-    if (st.isDirectory()) { if (!SKIP_DIR.has(name)) walk(root, abs, acc); }
-    else acc.push(relative(root, abs).split(sep).join('/'));
+  let entries;
+  try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return acc; } // unreadable or missing folder
+  for (const e of entries) {
+    if (e.isSymbolicLink()) continue; // never follow links: they can loop
+    const abs = join(dir, e.name);
+    if (e.isDirectory()) { if (!SKIP_DIR.has(e.name)) walk(root, abs, acc); }
+    else if (e.isFile()) acc.push(relative(root, abs).split(sep).join('/'));
   }
   return acc;
 }
 
 export function listSourceFiles(root) {
-  let files;
+  let files = [];
   try {
-    files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean);
-  } catch {
-    files = walk(root);
-  }
+    // quotePath=false keeps accented names readable; --others adds new files that are not committed yet.
+    files = execFileSync('git', ['-c', 'core.quotePath=false', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+      { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }).split('\0').filter(Boolean);
+  } catch {}
+  if (!files.length) files = walk(root); // no git, or an ignored folder such as decompiled sources
   return files.filter((rel) => keep(rel, join(root, rel))).sort();
 }
 
@@ -122,7 +128,7 @@ export function checkMap(root) {
     const text = readFileSync(doc, 'utf8');
     for (const re of CITED) for (const [, p] of text.matchAll(re)) {
       if (!p.includes('/') || p.includes('://')) continue;
-      if (!existsSync(join(root, p))) missing.add(p);
+      if (!existsSync(join(root, p)) && !existsSync(join(dir, p))) missing.add(p);
     }
   }
   return [...missing].sort();

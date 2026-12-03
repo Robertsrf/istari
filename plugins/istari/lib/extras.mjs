@@ -33,6 +33,8 @@ export function planExtras(registry) {
   if (plugins.includes('agent-browser@agent-browser')) {
     steps.push({ label: 'agent-browser CLI', command: 'npm', args: ['install', '-g', 'agent-browser'] });
   }
+  // Windows runs these through cmd.exe: only plain tokens may reach it.
+  for (const s of steps) for (const a of s.args) if (!/^[\w@./:-]+$/.test(a)) throw new Error(`unsafe argument in extras: ${a}`);
   return steps;
 }
 

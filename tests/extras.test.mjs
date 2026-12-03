@@ -56,3 +56,7 @@ test('with --yes and the tools missing from PATH it installs nothing and exits 1
   assert.equal(status, 1);
   assert.match(out, /Missing on PATH: .*Nothing was installed/);
 });
+
+test('an extra whose ref carries shell characters is refused', () => {
+  assert.throws(() => planExtras({ skills: [{ id: 'x&calc', source: 'extra:evil/repo' }] }), /unsafe/);
+});

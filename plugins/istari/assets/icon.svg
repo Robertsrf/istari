@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="parch" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#f3e6c4"/>
+      <stop offset="0.7" stop-color="#e2cc96"/>
+      <stop offset="1" stop-color="#b9975b"/>
+    </radialGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22305a"/>
+      <stop offset="1" stop-color="#121a36"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6dc8b"/>
+      <stop offset="0.5" stop-color="#c99a3b"/>
+      <stop offset="1" stop-color="#8a6420"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#fff4cf" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff4cf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- parchment ground -->
+  <rect width="1024" height="1024" fill="url(#parch)"/>
+
+  <!-- heater shield -->
+  <path d="M512 118 L842 190 L842 470 C842 690 700 840 512 910 C324 840 182 690 182 470 L182 190 Z"
+        fill="url(#gold)"/>
+  <path d="M512 150 L812 215 L812 470 C812 672 684 808 512 874 C340 808 212 672 212 470 L212 215 Z"
+        fill="url(#field)"/>
+  <path d="M512 176 L786 236 L786 470 C786 656 670 782 512 845 C354 782 238 656 238 470 L238 236 Z"
+        fill="none" stroke="#c99a3b" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+
+  <!-- glow behind the star -->
+  <circle cx="512" cy="330" r="190" fill="url(#glow)"/>
+
+  <!-- staff -->
+  <rect x="496" y="352" width="32" height="430" rx="14" fill="url(#gold)"/>
+  <rect x="488" y="560" width="48" height="22" rx="8" fill="#8a6420"/>
+  <rect x="488" y="640" width="48" height="22" rx="8" fill="#8a6420"/>
+  <!-- staff head: curled crook -->
+  <path d="M512 372 C470 360 448 322 466 286 C482 254 532 250 552 280"
+        fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- eight-point star -->
+  <g transform="translate(512 300)">
+    <path d="M0 -96 L18 -18 L96 0 L18 18 L0 96 L-18 18 L-96 0 L-18 -18 Z" fill="#fffaf0"/>
+    <path d="M0 -58 L12 -12 L58 0 L12 12 L0 58 L-12 12 L-58 0 L-12 -12 Z" fill="#fffaf0" transform="rotate(45)"/>
+    <circle r="16" fill="#ffffff"/>
+  </g>
+
+  <!-- small stars on the field -->
+  <g fill="#e9c66a">
+    <path transform="translate(330 470)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z"/>
+    <path transform="translate(694 470)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z"/>
+    <path transform="translate(400 650)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z"/>
+    <path transform="translate(624 650)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z"/>
+  </g>
+</svg>

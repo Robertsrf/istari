@@ -64,3 +64,44 @@ test('istari-map check exits 1 and lists paths the map cites that no longer exis
   assert.equal(status, 1);
   assert.ok(out.includes('src/gone.ts') && !out.includes('src/here.ts'));
 });
+
+import { symlinkSync } from 'node:fs';
+import { checkMap } from '../plugins/istari/lib/map.mjs';
+const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: 'pipe' });
+
+test('tracked files with accents and untracked files are both listed', () => {
+  const root = tmp();
+  git(root, 'init', '-q');
+  put(root, 'src/facturación.ts', 'export const total = 1;');
+  git(root, 'add', '.');
+  put(root, 'src/nuevo.ts', 'export const fresh = 1;');
+  assert.deepEqual(listSourceFiles(root), ['src/facturación.ts', 'src/nuevo.ts']);
+});
+
+test('an ignored folder inside a repo (decompiled sources) falls back to walking the disk', () => {
+  const root = tmp();
+  git(root, 'init', '-q');
+  put(root, '.gitignore', 'decompiled/\n');
+  put(root, 'decompiled/com/app/Main.java', 'public class Main {}\n');
+  assert.deepEqual(listSourceFiles(join(root, 'decompiled')), ['com/app/Main.java']);
+});
+
+test('a missing root and a symlink loop do not crash the walk', () => {
+  assert.deepEqual(listSourceFiles(join(tmp(), 'nope')), []);
+  const root = tmp();
+  put(root, 'src/ok.ts', 'export const a = 1;');
+  symlinkSync(root, join(root, 'src', 'loop'), 'junction');
+  assert.deepEqual(listSourceFiles(root), ['src/ok.ts']);
+});
+
+test('extractSymbols: Kotlin extension, suspend and fun interface', () => {
+  const src = 'fun String.ext2() = 1\nfun <T> List<T>.ext() = 1\nsuspend fun load() {}\nprivate suspend fun save() {}\nfun interface Foo { fun x() }\n';
+  assert.deepEqual(extractSymbols(src, 'kt').map((s) => s.name), ['ext2', 'ext', 'load', 'save', 'Foo']);
+});
+
+test('check does not report the map\'s own files', () => {
+  const root = tmp();
+  put(root, '.istari/map/areas/billing.md', '# Billing');
+  put(root, '.istari/map/INDEX.md', 'See `areas/billing.md`.\n');
+  assert.deepEqual(checkMap(root), []);
+});
