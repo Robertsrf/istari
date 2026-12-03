@@ -39,5 +39,6 @@
     "marketing-skills@marketingskills",
     "document-skills@anthropic-agent-skills",
     "claude-code-setup@claude-plugins-official"
-  ]
+  ],
+  "icon": "./assets/icon.png"
 }
