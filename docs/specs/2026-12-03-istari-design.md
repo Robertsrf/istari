@@ -298,7 +298,7 @@ Analiza el proyecto con claude-automation-recommender y codebase-onboarding. Pre
 Requisitos: Claude Code con soporte de dependencias de plugins (el constructor fija la versión mínima), Node 18+ y git.
 
 **Dependencias iniciales**
-- superpowers, frontend-design, context7, security-guidance, claude-code-setup (@claude-plugins-official);
+- superpowers, frontend-design, security-guidance, claude-code-setup (@claude-plugins-official);
 - backend-development, api-scaffolding, database-design, python-development, javascript-typescript, developer-essentials, backend-api-security (@claude-code-workflows);
 - static-analysis, supply-chain-risk-auditor (@trailofbits);
 - ui-ux-pro-max (@ui-ux-pro-max-skill);
@@ -328,6 +328,13 @@ Verificado en GitHub el 03-12-2026: `mattpocock/skills`, `emilkowalski/skills`, 
 ## 6. Decidido por el usuario (03-12-2026)
 
 Manda en todo, con subdirectores por área y agentes según el caso · reemplaza a nova-cz usándolas como patrón · nunca supone stack ni hosting · Superpowers de base, más `tdd` de Matt, más EGM en lo grande, como un consejo · autonomía con permisos (§5.3) · subagentes solo en L, avisando y preguntando · haiku, sonnet y opus como en §5.4 · genérico, nada de proyectos privados · comandos en inglés y respuesta en el idioma del usuario · `maintain` propone sin aplicar · skills críticas: leerlas y pedir permiso · base de seguridad: seguridad-web · nombre Istari, de Emory Studios · README completo · basarse sin copiar, con créditos · `/istari:map` como en §5.8 · forma B.
+
+**Respuestas al revisor (03-12-2026):**
+- **Hooks de las dependencias:** se aceptan, porque son las voces del consejo, y el hook de Istari resuelve sus choques. context7 queda opcional (pide autorizar con `/mcp`): va en `install-extras`, no en `dependencies`.
+- **nova-cz y otros directores:** su contenido se adapta dentro de Istari con crédito (MIT): seguridad-web es la base de `security`; el orden de pasos de ingenieria-pro y disenio-web-pro, y la regla de `DESIGN.md` como fuente única, pasan a `engineering` y `design`. No son dependencias. `setup` y `maintain` detectan directores que se activan solos y ofrecen desinstalarlos, con permiso; mientras sigan instalados, el hook indica que Istari manda.
+- **Pruebas de comportamiento en la v0.1** con `claude plugin eval`, 5 casos: (1) una tarea S no usa subagentes ni consejo; (2) una tarea L pregunta antes de lanzar subagentes; (3) seguridad antes de publicar; (4) no supone Vercel ni ningún stack; (5) usa la suplente cuando falta una skill.
+
+**Estado: aprobado por el usuario el 03-12-2026.**
 
 ## 7. Decisiones del constructor (marcadas para revisión)
 
