@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "areas": {
+    "core": {
+      "command": null,
+      "summary": "Director-level voices and checks",
+      "steps": ["simplicity-review", "cold-review", "verify"]
+    },
+    "engineering": {
+      "command": "/istari:engineering",
+      "summary": "Build or change code: understand, spec, design, build test-first, debug, review, finish",
+      "steps": ["understand", "spec", "multi-session-spec", "design", "library-docs", "build", "language", "debug", "review", "finish", "execute-plan"]
+    },
+    "security": {
+      "command": "/istari:security",
+      "summary": "Secrets, input validation, auth, headers, abuse, dependencies and a final review before shipping",
+      "steps": ["dependencies", "static-analysis", "backend", "final-review", "edit-warnings", "guardrails"]
+    }
+  },
+  "competitors": ["ingenieria-pro", "disenio-web-pro", "seguridad-web"],
+  "skills": []
+}
