@@ -80,6 +80,7 @@ Las de los planes 1 y 2, más:
 - `doctor()` devuelve además:
   - `blocked: string[]`: entradas del registro con `invocation: "skill"` cuya skill instalada tiene `disableModelInvocation: true`. Hay que pasarlas a `read-file`.
   - `candidates: string[]`: skills de los plugins que son dependencias de Istari y que no están en el registro. Recibe `pluginJson` como parámetro nuevo: `doctor({ home, registry, pluginJson })`.
+- Del revisor del plan 1 (menores pasados aquí): `installedPlugins` respeta `enabledPlugins` de `~/.claude/settings.json` (un plugin desactivado no cuenta como presente); un manifest con `skills` como string se trata como una ruta; `locate` de un id con prefijo cae a la copia suelta del mismo nombre cuando el plugin no está, y `doctor` no la cuenta como faltante. Una prueba por cada uno.
 - `formatDoctor` agrega las secciones «Registered as skill but now blocked (switch to read-file)» y «Not in the registry yet (candidates for /istari:maintain)».
 
 - [ ] **Step 1: Write the failing tests**: una entrada `skill` con la skill instalada bloqueada → `blocked`; una skill de un plugin dependencia sin entrada → `candidates`; y una skill de un plugin que **no** es dependencia → no aparece.
