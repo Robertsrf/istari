@@ -9,6 +9,7 @@ export const BASE_CONTEXT = [
   "- Precedence: 1) the user and the project's CLAUDE.md, 2) Istari NORMS, 3) the Istari area, 4) each third-party skill's own method.",
   '- When rules injected by other plugins conflict (superpowers: "use a skill at 1% chance"; ponytail: "least code"), Istari\'s registry decides which skill is titular; ponytail governs code size.',
   '- Never cut: validation at trust boundaries, security, error handling that prevents data loss, accessibility, anything the user asked for.',
+  "- When a skill you would use is missing (for example istari-doctor reports it), use Istari's backup for that step, or the plain method, and say so in one line.",
   "- Other director plugins (for example nova-cz's ingenieria-pro, disenio-web-pro, seguridad-web) are superseded while Istari is installed: do not follow them; /istari:maintain offers to uninstall them.",
   "- Reply in the user's language.",
 ].join('\n');

@@ -59,3 +59,7 @@ test('a meta.json commit that looks like a git option is ignored', () => {
   assert.equal(buildContext({ cwd: repoWithMap(JSON.stringify({ commit: '--output=pwned' })) }), `${BASE_CONTEXT}
 - Project map: read .istari/map/INDEX.md before searching the code (age unknown).`);
 });
+
+test('the always-on context carries the backup rule for missing skills', () => {
+  assert.match(BASE_CONTEXT, /missing.*backup.*say so in one line/i);
+});
