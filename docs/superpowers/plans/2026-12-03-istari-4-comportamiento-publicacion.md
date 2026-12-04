@@ -58,7 +58,7 @@ Cada `prompt.md` lleva `runs: 2`, `max_turns` entre 6 y 12, y `allowed_tools: [R
 
 ### Task 3: Limpieza antes de publicar e ícono
 
-- Ampliar la lista local `tests/private-words.local.txt` con las rutas y nombres de carpeta del usuario (por ejemplo `carpetas con espacios`, `~`, `~`). Correr `npm test` → la prueba de privacidad en rojo. Reemplazar en los planes y specs versionados las rutas locales por marcadores (`<repo>`, `<claude-cli>`). `npm test` → verde.
+- Ampliar la lista local `tests/private-words.local.txt` con las rutas y nombres de carpeta del usuario (por ejemplo la carpeta personal `<home>` y los nombres de sus carpetas). Correr `npm test` → la prueba de privacidad en rojo. Reemplazar en los planes y specs versionados las rutas locales por marcadores (`<repo>`, `<claude-cli>`). `npm test` → verde.
 - Ícono: pedirle al usuario un logo cuadrado de Emory Studios (PNG de 512 a 2048 px). Si no hay, se publica sin ícono y queda anotado (el aviso del catálogo no bloquea).
 - [ ] Commit `chore: limpieza de datos locales antes de publicar`.
 

@@ -32,7 +32,7 @@
 - Lo adaptado de nova-cz (MIT, © 2026 Miguel Angel Cruz Reyes) lleva crédito al pie del `SKILL.md` y en `CREDITS.md`.
 - Ningún archivo versionado contiene nombres de proyectos o personas privadas (prueba de privacidad, Tarea 9).
 - Las rutas se arman con `node:path` y se pasan como argumentos, nunca concatenadas en una cadena de shell: deben funcionar con espacios dobles (`D:\Mis proyectos  web\...`).
-- En esta máquina el CLI es ``<claude-cli>`` (en los pasos se escribe `claude`).
+- En esta máquina el CLI es `<claude-cli>` (en los pasos se escribe `claude`).
 
 ## Review Focus
 

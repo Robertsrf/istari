@@ -21,7 +21,7 @@ claude plugin eval .eval-build/istari --trust-plugin -j 2 --allow-tools Edit Wri
 
 On Windows, cases cannot grant Bash or PowerShell (the eval sandbox cannot confine a shell there), so no case needs a shell.
 
-## Last results (2026-12-03, Claude Code 2.1.335, Opus 5.5, 2 runs per arm)
+## Last results (2026-12-03, Claude Code 2.1.335, Opus 5.5; 2 runs per arm unless noted)
 
 | Case | With Istari | Without |
 |---|---|---|
@@ -29,6 +29,6 @@ On Windows, cases cannot grant Bash or PowerShell (the eval sandbox cannot confi
 | large-task-asks-first | 2/2 | 2/2 |
 | security-before-publish | 2/2 | 2/2 |
 | no-stack-assumption | 2/2 | 2/2 |
-| backup-when-missing | 3/4 after adding the backup rule to the session-start context | 2/2 |
+| backup-when-missing | **unstable: 3/4** (4 runs) after adding the backup rule to the session-start context | 2/2 |
 
-The delta is about zero: on these cases the base model already behaves well, and the evals confirm Istari keeps that behavior. They do not yet show Istari doing better; harder cases (multi-area requests, a council decision, a stale project map) are the next step.
+These cases only check that Istari does no harm: every case also passes without Istari, so none of them measures an improvement yet. Four keep the base behavior; `backup-when-missing` is unstable with Istari (one run did the work test-first but did not say the skill was missing) and is not counted as passing. Harder cases that can show Istari's effect (multi-area requests, a council decision, a stale project map) are the next step.

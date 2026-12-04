@@ -14,7 +14,8 @@ All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog
 - `/istari:council` (voices with a dissenter) and `/istari:review` (cold review with a verdict).
 - A skill may serve several steps in the registry (for example impeccable as a build backup and as a craft critic).
 - Agents with a fixed model: `istari-scout` (haiku), `istari-writer` (sonnet), `istari-planner` and `istari-reviewer` (opus).
-- SessionStart hook: precedence between plugins, the never-cut list and a stale-map notice.
+- SessionStart hook: precedence between plugins, the never-cut list, the backup rule for missing skills and a stale-map notice.
+- Five behavior evals for `claude plugin eval` (`npm run eval:build` builds the copy they run on) and a medieval icon.
 - `istari-locate` (finds a skill's SKILL.md) and `istari-doctor` (missing skills, duplicates, competing directors, critical-risk skills).
 - The skill registry as the single source of routing; every area's table is generated from it.
 - `NORMS.md`, `CREDITS.md`, README in English and Spanish.
