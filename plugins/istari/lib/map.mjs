@@ -110,7 +110,7 @@ export function mapStatus(cwd) {
   try {
     const { commit } = JSON.parse(readFileSync(meta, 'utf8'));
     if (!/^[0-9a-f]{7,64}$/i.test(commit || '')) return { exists: true, behind: null };
-    const n = Number(execFileSync('git', ['rev-list', '--count', `${commit}..HEAD`], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
+    const n = Number(execFileSync('git', ['rev-list', '--count', `${commit}..HEAD`, '--', '.', ':(exclude).istari'], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
     return { exists: true, behind: Number.isInteger(n) ? n : null };
   } catch {
     return { exists: true, behind: null };
@@ -129,7 +129,7 @@ export function checkMap(root) {
   for (const doc of docs.filter(existsSync)) {
     const text = readFileSync(doc, 'utf8');
     for (const re of CITED) for (const [, p] of text.matchAll(re)) {
-      if (!p.includes('/') || p.includes('://')) continue;
+      if (!p.includes('/') || p.includes('://') || p.startsWith('/')) continue; // API routes and server paths are not repo files
       if (!existsSync(join(root, p)) && !existsSync(join(dir, p))) missing.add(p);
     }
   }

@@ -131,3 +131,24 @@ test('the map counts as present only when INDEX.md exists', () => {
   put(root, '.istari/map/meta.json', '{}');
   assert.equal(mapStatus(root).exists, false);
 });
+
+test('check ignores API routes and absolute server paths', () => {
+  const root = tmp();
+  put(root, '.istari/map/INDEX.md', 'Route `/reportes/creditos.csv` and secret `/run/secretos/ventas.json`.\n');
+  assert.deepEqual(checkMap(root), []);
+});
+
+test('commits that only touch .istari/ do not make the map stale', () => {
+  const root = tmp();
+  git(root, 'init', '-q');
+  put(root, 'src/a.js', 'export const a = 1;');
+  git(root, 'add', '.'); git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'code');
+  const head = git(root, 'rev-parse', 'HEAD').trim();
+  put(root, '.istari/map/INDEX.md', '# map');
+  put(root, '.istari/map/meta.json', JSON.stringify({ commit: head }));
+  git(root, 'add', '.'); git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'map');
+  assert.deepEqual(mapStatus(root), { exists: true, behind: 0 });
+  put(root, 'src/b.js', 'export const b = 1;');
+  git(root, 'add', '.'); git(root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'more code');
+  assert.equal(mapStatus(root).behind, 1);
+});

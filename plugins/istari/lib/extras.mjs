@@ -1,5 +1,8 @@
 // Optional extras: what is not a plugin dependency (loose skills, optional plugins, the agent-browser CLI).
 import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 export function planExtras(registry) {
   const repos = new Map();
@@ -45,11 +48,27 @@ export function formatPlan(steps) {
 
 const onWindows = process.platform === 'win32';
 // npx and npm are .cmd files on Windows and need a shell; every argument here is a plain token without spaces.
-const run = (command, args) => spawnSync(command, args, { stdio: 'inherit', shell: onWindows });
+const run = (command, args) => spawnSync(onWindows && /s/.test(command) ? `"${command}"` : command, args, { stdio: 'inherit', shell: onWindows });
+
+const onPathDefault = (c) => spawnSync(onWindows ? 'where' : 'which', [c], { stdio: 'ignore' }).status === 0;
+
+// A command's path: on PATH as is; for `claude`, also the binary of the VS Code extension (users without the CLI).
+export function resolveCommand(command, { home = homedir(), onPath = onPathDefault } = {}) {
+  if (onPath(command)) return command;
+  if (command !== 'claude') return null;
+  const ext = join(home, '.vscode', 'extensions');
+  if (!existsSync(ext)) return null;
+  const dirs = readdirSync(ext).filter((d) => d.startsWith('anthropic.claude-code-')).sort().reverse();
+  for (const d of dirs) {
+    const exe = join(ext, d, 'resources', 'native-binary', onWindows ? 'claude.exe' : 'claude');
+    if (existsSync(exe)) return exe;
+  }
+  return null;
+}
 
 export function missingTools(steps) {
   const needed = [...new Set(steps.map((s) => s.command))];
-  return needed.filter((c) => spawnSync(onWindows ? 'where' : 'which', [c], { stdio: 'ignore' }).status !== 0);
+  return needed.filter((c) => !resolveCommand(c));
 }
 
 export function runExtras(steps) {
@@ -60,7 +79,7 @@ export function runExtras(steps) {
   }
   let failed = 0;
   for (const s of steps) {
-    const ok = run(s.command, s.args).status === 0;
+    const ok = run(resolveCommand(s.command), s.args).status === 0;
     if (!ok) failed++;
     console.log(`${ok ? '✅' : '❌'} ${s.label}`);
   }

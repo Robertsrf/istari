@@ -2,6 +2,16 @@
 
 All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/) — major when the norms or commands change, minor for a new area, command or skill, patch for fixes.
 
+## [0.1.2] - 2026-12-03
+
+### Added
+- `istari-map html`: an interactive map of the project in one self-contained page (modules with their rules, untested rules and open questions; rules with search and module filter; glossary; questions). Works on desktop and phone (rules stack as cards on narrow screens), light and dark. The map skill now asks whether you want it and regenerates it after each update.
+
+### Fixed
+- `istari-map check` no longer reports API routes or absolute server paths (`/reportes/...`, `/run/...`) as missing files.
+- The stale-map notice ignores commits that only touch `.istari/`, so committing the map does not make it look one commit behind.
+- `istari-extras` finds `claude` inside the VS Code extension when it is not on PATH, and quotes its path when it has spaces.
+
 ## [0.1.1] - 2026-12-03
 
 ### Fixed

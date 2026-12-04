@@ -15,7 +15,9 @@ function repoWithMap(meta) {
   git(dir, 'init', '-q');
   git(dir, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'one');
   const first = git(dir, 'rev-parse', 'HEAD');
-  git(dir, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'two');
+  writeFileSync(join(dir, 'code.js'), 'export const a = 1;');
+  git(dir, 'add', 'code.js');
+  git(dir, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'two');
   mkdirSync(join(dir, '.istari', 'map'), { recursive: true });
   writeFileSync(join(dir, '.istari', 'map', 'meta.json'), meta ?? JSON.stringify({ commit: first }));
   writeFileSync(join(dir, '.istari', 'map', 'INDEX.md'), '# map');

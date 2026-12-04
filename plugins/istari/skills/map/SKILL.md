@@ -32,10 +32,11 @@ No mode given: `init` if `.istari/map/` does not exist, otherwise `update`. Stat
 8. **INDEX.md**, at most 150 lines: what the system is, the areas with one line each and their file, where the rules and flows are, the commands to build and test, and "start here" pointers.
 9. Run `istari-map meta` (records the commit).
 10. Offer to add to the project's `CLAUDE.md`: "Before searching the code, read `.istari/map/INDEX.md`." Ask first.
+11. Ask whether the user wants an **interactive map**: `istari-map html` writes `.istari/map/map.html`, one self-contained page (modules, rules with search and filter, glossary, open questions) that works on desktop and phone. Regenerate it after every `update`.
 
 ## update
 
-Read `INDEX.md` and `meta.json`; run `git diff --stat <commit>..HEAD`; re-read only the touched areas; keep what is still true, including the user's own edits; delete what the code now contradicts; then `istari-map symbols` and `istari-map meta`. Report what changed in the repo, which map files changed and which were left alone. If the map is too far behind to patch coherently, say so and recommend `init`.
+Read `INDEX.md` and `meta.json`; run `git diff --stat <commit>..HEAD`; re-read only the touched areas; keep what is still true, including the user's own edits; delete what the code now contradicts; then `istari-map symbols` and `istari-map meta` (and `istari-map html` if the interactive map exists). Report what changed in the repo, which map files changed and which were left alone. If the map is too far behind to patch coherently, say so and recommend `init`.
 
 ## explain and trace
 

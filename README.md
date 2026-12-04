@@ -59,7 +59,7 @@ Just ask for what you need. For any non-trivial task, Istari's director loads fi
 | `/istari:setup` | First time in a project: stack and hosting questions, `.istari/profile.md`, cleanup, extras, map |
 | `/istari:maintain` | Update everything, audit what is installed, propose registry changes |
 | `istari-doctor` (shell) | Missing skills, duplicates, competing directors, critical-risk, blocked and candidate skills |
-| `istari-map` (shell) | `symbols`, `meta`, `stale`, `check` for `.istari/map/` |
+| `istari-map` (shell) | `symbols`, `meta`, `stale`, `check` and `html` (interactive map) for `.istari/map/` |
 | `istari-extras` (shell) | Shows the optional extras; `--yes` installs them |
 | `istari-locate <id>` (shell) | Path of a skill's SKILL.md |
 

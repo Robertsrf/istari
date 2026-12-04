@@ -60,3 +60,19 @@ test('with --yes and the tools missing from PATH it installs nothing and exits 1
 test('an extra whose ref carries shell characters is refused', () => {
   assert.throws(() => planExtras({ skills: [{ id: 'x&calc', source: 'extra:evil/repo' }] }), /unsafe/);
 });
+
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { resolveCommand } from '../plugins/istari/lib/extras.mjs';
+
+test('claude is found inside the VS Code extension when it is not on PATH', () => {
+  const home = mkdtempSync(join(tmpdir(), 'istari-vsc-'));
+  const bin = join(home, '.vscode', 'extensions', 'anthropic.claude-code-2.1.400-win32-x64', 'resources', 'native-binary');
+  mkdirSync(bin, { recursive: true });
+  const exe = join(bin, process.platform === 'win32' ? 'claude.exe' : 'claude');
+  writeFileSync(exe, '');
+  assert.equal(resolveCommand('claude', { home, onPath: () => false }), exe);
+  assert.equal(resolveCommand('claude', { home, onPath: () => true }), 'claude');
+  assert.equal(resolveCommand('npx', { home, onPath: () => false }), null);
+});

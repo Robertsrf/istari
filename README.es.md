@@ -59,7 +59,7 @@ Pide lo que necesites. En cualquier tarea que no sea trivial, primero se carga e
 | `/istari:setup` | Primera vez en un proyecto: preguntas de stack y hosting, `.istari/profile.md`, limpieza, extras, mapa |
 | `/istari:maintain` | Actualiza todo, revisa lo instalado y propone cambios al registro |
 | `istari-doctor` (terminal) | Skills que faltan, duplicados, directores que compiten, skills de riesgo crítico, bloqueadas y candidatas |
-| `istari-map` (terminal) | `symbols`, `meta`, `stale`, `check` para `.istari/map/` |
+| `istari-map` (terminal) | `symbols`, `meta`, `stale`, `check` y `html` (mapa interactivo) para `.istari/map/` |
 | `istari-extras` (terminal) | Muestra las extras opcionales; `--yes` las instala |
 | `istari-locate <id>` (terminal) | Ruta del SKILL.md de una skill |
 

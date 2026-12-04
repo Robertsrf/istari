@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// istari-locate <id> | istari-doctor | istari-map <symbols|meta|stale|check> [root] | istari-extras [--yes]
+// istari-locate <id> | istari-doctor | istari-map <symbols|meta|stale|check|html> [root] | istari-extras [--yes]
 import { homedir } from 'node:os';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -8,6 +8,7 @@ import { loadRegistry } from './registry.mjs';
 import { locate, doctor, formatDoctor } from './skills-index.mjs';
 import { buildSymbolIndex, renderSymbols, mapStatus, checkMap } from './map.mjs';
 import { planExtras, formatPlan, runExtras } from './extras.mjs';
+import { renderMapHtml } from './map-html.mjs';
 
 const [cmd, ...args] = process.argv.slice(2);
 const home = homedir();
@@ -29,12 +30,15 @@ function map(sub, rootArg) {
   } else if (sub === 'stale') {
     const s = mapStatus(root);
     console.log(!s.exists ? 'no map' : s.behind === null ? 'unknown age; run /istari:map update' : s.behind === 0 ? 'up to date' : `${s.behind} commits behind`);
+  } else if (sub === 'html') {
+    writeFileSync(join(dir, 'map.html'), renderMapHtml(root));
+    console.log(`wrote ${join(dir, 'map.html')}`);
   } else if (sub === 'check') {
     const missing = checkMap(root);
     if (missing.length) { console.log(`Paths the map cites that no longer exist:\n${missing.map((p) => `  - ${p}`).join('\n')}`); process.exit(1); }
     console.log('map paths OK');
   } else {
-    console.error('usage: istari-map <symbols|meta|stale|check> [root]');
+    console.error('usage: istari-map <symbols|meta|stale|check|html> [root]');
     process.exit(2);
   }
 }
