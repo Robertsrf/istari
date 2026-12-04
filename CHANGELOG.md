@@ -2,7 +2,7 @@
 
 All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/) — major when the norms or commands change, minor for a new area, command or skill, patch for fixes.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-03
 
 ### Added
 - The `istari` director: sizes each task (S, M, L), routes it to an area and to one titular skill per step, verifies and reports the skills it used.
