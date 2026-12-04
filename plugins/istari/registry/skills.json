@@ -765,8 +765,8 @@
       "notes": "Needs the agent-browser CLI"
     },
     {
-      "id": "webapp-testing",
-      "source": "extra:anthropics/skills",
+      "id": "document-skills:webapp-testing",
+      "source": "plugin:document-skills@anthropic-agent-skills",
       "repo": "anthropics/skills",
       "area": "design",
       "step": "browser",

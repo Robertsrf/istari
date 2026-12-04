@@ -1,6 +1,6 @@
 {
   "name": "istari",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A director for Claude Code: sizes each task, routes it to the right area and to one titular skill per step, and reports which skills it used.",
   "author": {
     "name": "Emory Studios",

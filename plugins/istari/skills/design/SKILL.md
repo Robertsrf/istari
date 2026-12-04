@@ -60,7 +60,7 @@ This area does not replace the specialist skills: it decides which one runs at e
 | trim-motion | `emil:remove-animations` | `emil:review-animations` | — | Skill `emil:remove-animations`; read: `istari-locate emil:review-animations` |
 | quality | `web-design-guidelines` | `emil:emil-design-eng` | `emil:break-ui`, `emil:fix-layout-shift` | Skill `web-design-guidelines`; Skill `emil:emil-design-eng`; Skill `emil:break-ui`; Skill `emil:fix-layout-shift` |
 | pre-ship | `unslop:audit` | — | — | Skill `unslop:audit` |
-| browser | `agent-browser:agent-browser` | `webapp-testing` | — | Skill `agent-browser:agent-browser`; Skill `webapp-testing` |
+| browser | `agent-browser:agent-browser` | `document-skills:webapp-testing` | — | Skill `agent-browser:agent-browser`; Skill `document-skills:webapp-testing` |
 <!-- istari:routing:end -->
 
 ## Never

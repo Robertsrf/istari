@@ -91,6 +91,7 @@ claude plugin prune
 | Hay otro plugin director instalado (por ejemplo nova-cz) | Compite con Istari. Istari le indica a Claude que lo ignore; desinstálalo con `claude plugin uninstall <nombre>`. |
 | `context7` no responde | Necesita autorización: corre `/mcp` en una sesión interactiva. Mientras tanto Istari usa la búsqueda web. |
 | Rutas con espacios | Están soportadas. Si un comando falla, pon la ruta entre comillas. |
+| `istari-extras` dice que falta `claude` en el PATH | Usas Claude Code solo desde la extensión de VS Code. Agrega la carpeta `resources/native-binary` de la extensión al PATH para ese comando, o corre los comandos listados con `/plugin` dentro de Claude Code. |
 | agent-browser se cuelga (pasa en Windows) | Istari usa Playwright (`webapp-testing`) y lo avisa. |
 | El mapa quedó viejo | Al iniciar la sesión se avisa cuántos commits atrás va; corre `/istari:map update`. |
 | Una skill dice que no se puede invocar | Es normal en las skills con `disable-model-invocation`. Istari las lee con `istari-locate`. |

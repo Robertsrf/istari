@@ -2,6 +2,12 @@
 
 All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/) — major when the norms or commands change, minor for a new area, command or skill, patch for fixes.
 
+## [0.1.1] - 2026-12-03
+
+### Fixed
+- The Playwright backup of the design area is `document-skills:webapp-testing` (it ships with the document-skills dependency); it is no longer an optional extra, so it no longer duplicates a loose copy.
+- README: what to do when `istari-extras` reports `claude` missing from PATH (Claude Code used only from the VS Code extension).
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
