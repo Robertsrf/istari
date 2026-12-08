@@ -2,6 +2,14 @@
 
 All notable changes to Istari. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/) — major when the norms or commands change, minor for a new area, command or skill, patch for fixes.
 
+## [0.2.0] - 2026-12-08
+
+### Added
+- `istari-usage`: how many tokens the current task used and its share of the weekly limit, by model, subagent and active skill, plus the week so far; `istari-usage session` gives the total and lists every task of the session. A task runs from one message of yours to the next. It reads Claude Code's local transcripts and sends nothing anywhere.
+  - The share is an estimate. It is measured against what this machine had spent, at API list prices, when it last hit the weekly limit (within four weeks); without one it shows the API-price equivalent instead. Use on other machines or on claude.ai is not counted.
+  - The first run reads the last four weeks of transcripts and can take several seconds; later runs read only what changed. The cache, `istari/usage-cache.json` in Claude's config folder, holds costs and times but no conversation text.
+- The director's report ends with a `Usage:` line.
+
 ## [0.1.2] - 2026-12-03
 
 ### Added

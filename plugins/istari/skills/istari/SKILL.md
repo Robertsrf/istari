@@ -21,7 +21,7 @@ The Istari were sent to Middle-earth to counsel and unite the free peoples, not 
 4. **Council.** In M only when the decision is irreversible or crosses areas; in L always. Default: inline, without subagents.
 5. **Execute** with the model split: `istari-scout` (haiku) to search, `istari-writer` (sonnet) to write from a plan, `istari-planner` (opus) to plan, `istari-reviewer` (opus) to review. No agents in S tasks. Before launching any subagent, say how many and with which model, and ask.
 6. **Verify** with real output of tests, lint and types. Review by size: S your own; M `ponytail:ponytail-review`; L a cold review (`egm:egm-synthesizer` or `istari-reviewer`).
-7. **Report.** End with four lines: `Done:` what changed. `Skills used:` each skill and the step it served. `Verified:` the commands and their results. `Pending:` what is left or needs the user. If the project has its own changelog or rules, follow them.
+7. **Report.** End with five lines: `Done:` what changed. `Skills used:` each skill and the step it served. `Verified:` the commands and their results. `Pending:` what is left or needs the user. `Usage:` the first line of `istari-usage` (`istari-usage session` when the task took several messages), in the user's language; run it together with the last check, and leave the line out when it has no data. If the project has its own changelog or rules, follow them.
 
 ## Loading an area
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// istari-locate <id> | istari-doctor | istari-map <symbols|meta|stale|check|html> [root] | istari-extras [--yes]
+// istari-locate <id> | istari-doctor | istari-map <symbols|meta|stale|check|html> [root] | istari-extras [--yes] | istari-usage [session]
 import { homedir } from 'node:os';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -9,6 +9,7 @@ import { locate, doctor, formatDoctor } from './skills-index.mjs';
 import { buildSymbolIndex, renderSymbols, mapStatus, checkMap } from './map.mjs';
 import { planExtras, formatPlan, runExtras } from './extras.mjs';
 import { renderMapHtml } from './map-html.mjs';
+import { usageReport } from './usage.mjs';
 
 const [cmd, ...args] = process.argv.slice(2);
 const home = homedir();
@@ -56,7 +57,12 @@ if (cmd === 'locate') {
   const steps = planExtras(loadRegistry());
   if (args.includes('--yes')) process.exit(runExtras(steps));
   console.log(formatPlan(steps));
+} else if (cmd === 'usage') {
+  if (args[0] && args[0] !== 'session') { console.error('usage: istari-usage [session]'); process.exit(2); }
+  const configDir = process.env.CLAUDE_CONFIG_DIR || join(home, '.claude');
+  try { console.log(usageReport({ configDir, sessionId: process.env.CLAUDE_CODE_SESSION_ID, wholeSession: args[0] === 'session' })); }
+  catch (e) { console.log(`no usage data: ${e.message}`); }
 } else {
-  console.error('usage: cli.mjs locate <id> | doctor | map <symbols|meta|stale|check> [root]');
+  console.error('usage: cli.mjs locate <id> | doctor | map <symbols|meta|stale|check> [root] | extras [--yes] | usage [session]');
   process.exit(2);
 }

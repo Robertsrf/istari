@@ -43,7 +43,7 @@ A director plugin for Claude Code. You probably have dozens of skills from diffe
 
 Just ask for what you need. For any non-trivial task, Istari's director loads first, decides the size (S, M, L) and the area, and follows the area's routing table. To skip the director, call an area directly.
 
-## Commands (v0.1)
+## Commands (v0.2)
 
 | Command | What it does |
 |---|---|
@@ -61,6 +61,7 @@ Just ask for what you need. For any non-trivial task, Istari's director loads fi
 | `istari-doctor` (shell) | Missing skills, duplicates, competing directors, critical-risk, blocked and candidate skills |
 | `istari-map` (shell) | `symbols`, `meta`, `stale`, `check` and `html` (interactive map) for `.istari/map/` |
 | `istari-extras` (shell) | Shows the optional extras; `--yes` installs them |
+| `istari-usage` (shell) | Tokens and share of the weekly limit the current task used, by model, subagent and active skill; `istari-usage session` lists every task. Reads Claude Code's local transcripts; nothing leaves your machine |
 | `istari-locate <id>` (shell) | Path of a skill's SKILL.md |
 
 
